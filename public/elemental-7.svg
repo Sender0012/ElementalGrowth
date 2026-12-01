@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 128" width="100%" height="100%" style="image-rendering: pixelated;">
+  <title>Swaying forest spirit</title>
+  <style>
+
+    .spirit, .arm, .vine, .particle, .eyes, .ring, .cloud, .body,
+    .orbit, .moon, .nebula { transform-box: view-box; }
+    .eyes { animation: blink 9.4s linear infinite; }
+    @keyframes blink {
+      0%, 63%, 66%, 100% { transform: scaleY(1); }
+      64.5% { transform: scaleY(0.08); }
+    }
+    .glow { animation: glow-breathe 5.8s ease-in-out infinite; }
+    @keyframes glow-breathe {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .particle { animation: mote 6s ease-in-out infinite; }
+    .p0 { --dx: -1px; --dy: -2px; animation-delay: -0.5s; }
+    .p1 { --dx: 1.4px; --dy: -1.7px; animation-delay: -3.2s; }
+    .p2 { --dx: -1.2px; --dy: 1.6px; animation-delay: -1.8s; }
+    .p3 { --dx: 1px; --dy: 1.8px; animation-delay: -4.5s; }
+    .p4 { --dx: 0.5px; --dy: -1.8px; animation-delay: -2.6s; }
+    .p5 { --dx: -0.8px; --dy: -1.4px; animation-delay: -5.1s; }
+    .p6 { --dx: 0.9px; --dy: -1.2px; animation-delay: -3.7s; }
+    @keyframes mote {
+      0%, 100% { transform: translate(0, 0); opacity: 0.85; }
+      50% { transform: translate(var(--dx), var(--dy)); opacity: 0.35; }
+    }
+
+    /* Root tips stay nearly stationary while the tall crown sways. */
+    .spirit { transform-origin: 56px 122px; animation: forest-sway 7.6s ease-in-out infinite; }
+    .eyes { transform-origin: 56px 40.5px; }
+    .arm { animation: branch-swing 5.4s ease-in-out infinite; }
+    .left { transform-origin: 38px 50px; }
+    .right { transform-origin: 74px 50px; animation-delay: -2.7s; }
+    .vine { animation: vine-swing 4.6s ease-in-out infinite; }
+    .left-vine { transform-origin: 21px 25px; }
+    .right-vine { transform-origin: 91px 25px; animation-delay: -1.8s; }
+    @keyframes forest-sway {
+      0%, 100% { transform: rotate(-0.45deg); }
+      50% { transform: rotate(0.45deg); }
+    }
+    @keyframes branch-swing {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    @keyframes vine-swing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spirit, .arm, .vine, .glow, .particle, .eyes, .ring, .cloud,
+      .body, .electric, .orbit, .moon, .nebula, .star { animation: none; }
+    }
+  </style>
+  <defs>
+    <!-- Cień rzucany na pulpit -->
+    <filter id="forest-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="1.2" flood-color="#03120a" flood-opacity="0.75" />
+    </filter>
+    <!-- Bioluminescencyjna poświata grzybków i run -->
+    <filter id="spore-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <g filter="url(#forest-shadow)" class="spirit">
+    <!-- 1. TYLNE KORZENIE I GAŁĘZIE (Głębia 3D) -->
+    <g>
+      <!-- Tylne korzenie podstawy -->
+      <path d="M 38 98 L 31 114 L 24 121 L 28 122 L 36 113 L 43 102 Z" fill="#140c06" />
+      <path d="M 74 98 L 81 114 L 88 121 L 84 122 L 76 113 L 69 102 Z" fill="#140c06" />
+      <path d="M 52 102 L 49 119 L 54 119 L 56 102 Z" fill="#1c1109" />
+      <!-- Tylne rozgałęzienia poroża -->
+      <path d="M 41 26 L 26 12 L 22 4 L 26 4 L 31 12 L 44 23 Z" fill="#1a1008" />
+      <path d="M 71 26 L 86 12 L 90 4 L 86 4 L 81 12 L 68 23 Z" fill="#1a1008" />
+    </g>
+    <!-- 2. ROZŁOŻYSTE, DREWNIANE POROŻE (Główna korona) -->
+    <g class="crown">
+      <!-- Obrys poroża -->
+      <path d="M 43 32 L 34 25 L 22 25 L 13 17 L 10 9 L 14 8 L 18 15 L 24 20 L 24 11 L 28 11 L 29 20 L 36 21 L 45 28 Z" fill="#0d0703" />
+      <path d="M 69 32 L 78 25 L 90 25 L 99 17 L 102 9 L 98 8 L 94 15 L 88 20 L 88 11 L 84 11 L 83 20 L 76 21 L 67 28 Z" fill="#0d0703" />
+      <!-- Wypełnienie kory poroża (Ciemny dąb i jasne słoje) -->
+      <path d="M 43 31 L 35 24 L 23 24 L 15 16 L 12 10 L 14 9 L 17 15 L 25 21 L 25 12 L 27 12 L 28 21 L 36 22 L 44 29 Z" fill="#4a2e18" />
+      <path d="M 69 31 L 77 24 L 89 24 L 97 16 L 100 10 L 98 9 L 95 15 L 87 21 L 87 12 L 85 12 L 84 21 L 76 22 L 68 29 Z" fill="#4a2e18" />
+      <!-- Jasne krawędzie kory -->
+      <polyline points="13,10 16,15 24,22 36,22 43,29" fill="none" stroke="#784b2a" stroke-width="1" />
+      <polyline points="99,10 96,15 88,22 76,22 69,29" fill="none" stroke="#784b2a" stroke-width="1" />
+      <!-- Mech oplatający poroże (Szmaragdowo-oliwkowe kępki) -->
+      <path d="M 20 22 Q 24 19 29 22 Q 33 20 37 24 Q 31 27 25 26 Q 21 26 20 22 Z" fill="#064e3b" />
+      <path d="M 22 22 Q 25 20 29 22 Q 32 21 35 23 Q 30 25 24 24 Z" fill="#10b981" />
+      <path d="M 75 24 Q 79 20 83 22 Q 88 19 92 22 Q 91 26 87 26 Q 81 27 75 24 Z" fill="#064e3b" />
+      <path d="M 77 23 Q 80 21 83 22 Q 87 20 90 22 Q 88 24 82 25 Z" fill="#10b981" />
+      <g class="vines">
+        <!-- Zwisające pnącza z poroża -->
+        <g class="vine left-vine">
+          <path d="M 21 25 L 20 34 L 21 38" fill="none" stroke="#059669" stroke-width="1.5" />
+          <circle cx="21" cy="39" r="1.2" fill="#34d399" />
+        </g>
+        <g class="vine right-vine">
+          <path d="M 91 25 L 92 35 L 91 40" fill="none" stroke="#059669" stroke-width="1.5" />
+          <circle cx="91" cy="41" r="1.2" fill="#34d399" />
+        </g>
+      </g>
+      <!-- Świecące grzybki na porożu (Złoto-bursztynowe) -->
+      <g filter="url(#spore-glow)" class="glow">
+        <!-- Lewy zestaw grzybków -->
+        <rect x="25" y="18" width="1.5" height="3" fill="#fef3c7" />
+        <path d="M 22 18 Q 25.7 13 29.5 18 Z" fill="#f59e0b" />
+        <path d="M 23.5 17.5 Q 25.7 14.5 28 17.5 Z" fill="#fde047" />
+        <rect x="31" y="19" width="1" height="2.5" fill="#fef3c7" />
+        <path d="M 29 19 Q 31.5 15.5 34 19 Z" fill="#fbbf24" />
+        <!-- Prawy zestaw grzybków -->
+        <rect x="85" y="18" width="1.5" height="3" fill="#fef3c7" />
+        <path d="M 82 18 Q 85.7 13 89.5 18 Z" fill="#f59e0b" />
+        <path d="M 83.5 17.5 Q 85.7 14.5 88 17.5 Z" fill="#fde047" />
+        <rect x="80" y="19.5" width="1" height="2" fill="#fef3c7" />
+        <path d="M 78 19.5 Q 80.5 16.5 83 19.5 Z" fill="#34d399" />
+      </g>
+    </g>
+    <!-- 3. SMUKŁY, WYSOKI TUŁÓW I KORZENNA PODSTAWA -->
+    <!-- Główny obrys sylwetki -->
+    <path d="M 46 26 L 66 26 L 73 34 L 74 48 L 71 65 L 74 84 L 84 103 L 94 117 L 89 119 L 78 107 L 72 122 L 66 122 L 66 105 L 59 124 L 53 124 L 56 104 L 46 105 L 46 122 L 40 122 L 34 107 L 23 119 L 18 117 L 28 103 L 38 84 L 41 65 L 38 48 L 39 34 Z" fill="#04170e" />
+    <!-- Szmaragdowa energia ducha (Wnętrze górne i środkowe) -->
+    <path d="M 47 28 L 65 28 L 71 35 L 72 48 L 69 65 L 71 83 L 41 83 L 43 65 L 40 48 L 41 35 Z" fill="#065f46" />
+    <path d="M 48 30 L 64 30 L 69 36 L 70 48 L 67 64 L 68 80 L 44 80 L 45 64 L 42 48 L 43 36 Z" fill="#059669" />
+    <!-- Jasne, szmaragdowo-złote serce energii w piersi -->
+    <path d="M 50 34 L 62 34 L 66 41 L 65 56 L 61 72 L 51 72 L 47 56 L 46 41 Z" fill="#10b981" />
+    <path d="M 52 46 L 60 46 L 62 55 L 59 66 L 53 66 L 50 55 Z" fill="#6ee7b7" />
+    <!-- Złote runy / żyły energii wewnątrz tułowia -->
+    <polygon points="56,49 59,55 56,62 53,55" fill="#fde047" filter="url(#spore-glow)" class="glow" />
+    <polyline points="56,34 56,47" fill="none" stroke="#a7f3d0" stroke-width="1.2" />
+    <!-- 4. SPLOT KORZENI I KORY (Pancerz naramienny, pas i nogi-korzenie) -->
+    <!-- Korzenna dolna część ciała (Splątane, masywne korzenie) -->
+    <path d="M 40 81 L 72 81 L 82 103 L 91 116 L 88 117 L 77 104 L 70 120 L 67 120 L 67 101 L 58 122 L 55 122 L 57 100 L 45 101 L 45 120 L 42 120 L 35 104 L 24 117 L 21 116 L 30 103 Z" fill="#3b2312" />
+    <!-- Wypukłe pasma kory na korzeniach (Tekstura drewna) -->
+    <path d="M 43 82 L 48 82 L 44 102 L 43 119 L 42 119 L 41 101 Z" fill="#633c1f" />
+    <path d="M 53 82 L 58 82 L 60 101 L 57 121 L 56 121 L 57 100 Z" fill="#633c1f" />
+    <path d="M 64 82 L 69 82 L 73 102 L 69 119 L 68 119 L 68 100 Z" fill="#633c1f" />
+    <path d="M 40 84 L 31 103 L 22 116 L 24 116 L 34 103 L 42 86 Z" fill="#523118" />
+    <path d="M 72 84 L 81 103 L 90 116 L 88 116 L 78 103 L 70 86 Z" fill="#523118" />
+    <!-- Kołnierz z mchu i złotych liści wokół szyi/ramion -->
+    <path d="M 38 44 Q 46 49 56 47 Q 66 49 74 44 Q 76 50 70 53 Q 62 55 56 52 Q 50 55 42 53 Q 36 50 38 44 Z" fill="#064e3b" />
+    <path d="M 40 45 Q 47 49 56 47 Q 65 49 72 45 Q 72 49 67 51 Q 61 52 56 50 Q 51 52 45 51 Q 40 49 40 45 Z" fill="#059669" />
+    <!-- Złote liście w kołnierzu -->
+    <polygon points="41,49 45,51 42,55 39,52" fill="#f59e0b" />
+    <polygon points="42,50 44,51 42,54" fill="#fde047" />
+    <polygon points="71,49 67,51 70,55 73,52" fill="#f59e0b" />
+    <polygon points="70,50 68,51 70,54" fill="#fde047" />
+    <polygon points="56,50 59,53 56,57 53,53" fill="#fbbf24" />
+    <!-- 5. SMUKŁE, DREWNIANO-SZMARAGDOWE RĘCE -->
+    <!-- Lewa ręka -->
+    <g class="arm left">
+      <path d="M 38 47 L 28 56 L 23 73 L 26 88 L 29 86 L 28 74 L 32 60 L 39 53 Z" fill="#04170e" />
+      <path d="M 38 48 L 29 57 L 25 73 L 27 86 L 28 85 L 27 73 L 31 59 L 38 52 Z" fill="#4a2e18" />
+      <!-- Szmaragdowa dłoń/pazury -->
+      <path d="M 24 84 L 22 92 L 25 89 L 26 94 L 28 89 L 30 92 L 29 84 Z" fill="#10b981" />
+      <!-- Grzybek na lewym barku -->
+      <rect x="32" y="51" width="1.2" height="2.5" fill="#fef3c7" />
+      <path d="M 29.5 51 Q 32.6 47 35.5 51 Z" fill="#fbbf24" filter="url(#spore-glow)" class="glow" />
+    </g>
+    <!-- Prawa ręka -->
+    <g class="arm right">
+      <path d="M 74 47 L 84 56 L 89 73 L 86 88 L 83 86 L 84 74 L 80 60 L 73 53 Z" fill="#04170e" />
+      <path d="M 74 48 L 83 57 L 87 73 L 85 86 L 84 85 L 85 73 L 81 59 L 74 52 Z" fill="#4a2e18" />
+      <!-- Szmaragdowa dłoń/pazury -->
+      <path d="M 88 84 L 90 92 L 87 89 L 86 94 L 84 89 L 82 92 L 83 84 Z" fill="#10b981" />
+      <!-- Mech i grzybek na prawym przedramieniu -->
+      <circle cx="86" cy="66" r="2.5" fill="#065f46" />
+      <path d="M 85 65 Q 87.5 62 90 65 Z" fill="#fde047" filter="url(#spore-glow)" class="glow" />
+    </g>
+    <!-- 6. ZŁOTE KOLCZYKI / RUNY PRZY USZACH I TWARZ DUCHA -->
+    <!-- Korzenna maska na czole -->
+    <path d="M 43 29 L 56 33 L 69 29 L 67 34 L 56 37 L 45 34 Z" fill="#3b2312" />
+    <polygon points="56,31 58,34 56,36 54,34" fill="#fde047" />
+    <g class="eyes">
+      <!-- Lewe oko (Świecące złoto) -->
+      <rect x="46" y="38" width="4" height="5" rx="0.8" fill="#04170e" />
+      <rect x="46.8" y="38.8" width="2.4" height="3.4" rx="0.4" fill="#fbbf24" />
+      <rect x="46.8" y="38.8" width="1.2" height="1.4" rx="0.2" fill="#ffffff" />
+      <!-- Prawe oko (Świecące złoto) -->
+      <rect x="62" y="38" width="4" height="5" rx="0.8" fill="#04170e" />
+      <rect x="62.8" y="38.8" width="2.4" height="3.4" rx="0.4" fill="#fbbf24" />
+      <rect x="62.8" y="38.8" width="1.2" height="1.4" rx="0.2" fill="#ffffff" />
+    </g>
+    <!-- Dodatkowe grzybki wyrastające z korzeni u dołu -->
+    <g filter="url(#spore-glow)" class="glow">
+      <rect x="37" y="93" width="1.5" height="3" fill="#fef3c7" />
+      <path d="M 34 93 Q 37.7 88 41.5 93 Z" fill="#f59e0b" />
+      <rect x="73" y="96" width="1.5" height="3" fill="#fef3c7" />
+      <path d="M 70 96 Q 73.7 91 77.5 96 Z" fill="#34d399" />
+    </g>
+  </g>
+  <!-- 7. UNOSZĄCE SIĘ ZŁOTE ZARODNIKI I LIŚCIE WOKÓŁ DUCHA LASU -->
+  <g filter="url(#spore-glow)" class="spores">
+    <circle cx="15" cy="48" r="1.3" fill="#fde047" class="particle p0" />
+    <circle cx="97" cy="44" r="1.5" fill="#fde047" class="particle p1" />
+    <circle cx="18" cy="78" r="1.1" fill="#6ee7b7" class="particle p2" />
+    <circle cx="94" cy="82" r="1.2" fill="#fbbf24" class="particle p3" />
+    <circle cx="56" cy="14" r="1.4" fill="#fde047" class="particle p4" />
+    <rect x="12" y="28" width="1.5" height="1.5" fill="#34d399" class="particle p5" />
+    <rect x="99" y="62" width="1.5" height="1.5" fill="#fde047" class="particle p6" />
+  </g>
+</svg>

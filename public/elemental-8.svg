@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 144" width="100%" height="100%" style="image-rendering: pixelated;">
+  <title>Hovering storm guardian</title>
+  <style>
+
+    .spirit, .arm, .vine, .particle, .eyes, .ring, .cloud, .body,
+    .orbit, .moon, .nebula { transform-box: view-box; }
+    .eyes { animation: blink 9.4s linear infinite; }
+    @keyframes blink {
+      0%, 63%, 66%, 100% { transform: scaleY(1); }
+      64.5% { transform: scaleY(0.08); }
+    }
+    .glow { animation: glow-breathe 5.8s ease-in-out infinite; }
+    @keyframes glow-breathe {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .particle { animation: mote 6s ease-in-out infinite; }
+    .p0 { --dx: -1px; --dy: -2px; animation-delay: -0.5s; }
+    .p1 { --dx: 1.4px; --dy: -1.7px; animation-delay: -3.2s; }
+    .p2 { --dx: -1.2px; --dy: 1.6px; animation-delay: -1.8s; }
+    .p3 { --dx: 1px; --dy: 1.8px; animation-delay: -4.5s; }
+    .p4 { --dx: 0.5px; --dy: -1.8px; animation-delay: -2.6s; }
+    .p5 { --dx: -0.8px; --dy: -1.4px; animation-delay: -5.1s; }
+    .p6 { --dx: 0.9px; --dy: -1.2px; animation-delay: -3.7s; }
+    @keyframes mote {
+      0%, 100% { transform: translate(0, 0); opacity: 0.85; }
+      50% { transform: translate(var(--dx), var(--dy)); opacity: 0.35; }
+    }
+
+    /* A small downward offset gives the top drum room inside the viewBox. */
+    .ring { transform-origin: 68px 52px; animation: ring-rock 8s ease-in-out infinite; }
+    .cloud { transform-origin: 68px 119px; animation: cloud-roll 5.2s ease-in-out infinite; }
+    .body { animation: storm-hover 5.2s ease-in-out infinite; }
+    .eyes { transform-origin: 68px 39px; }
+    .arm { animation: charged-arms 4.4s ease-in-out infinite; }
+    .left { transform-origin: 44px 43px; }
+    .right { transform-origin: 92px 43px; animation-delay: -2.2s; }
+    .electric { animation: charge 4.8s ease-in-out infinite; }
+    .right .electric { animation-delay: -2.4s; }
+    @keyframes ring-rock {
+      0%, 100% { transform: translateY(2px) rotate(-1.3deg); }
+      50% { transform: translateY(2.6px) rotate(1.3deg); }
+    }
+    @keyframes cloud-roll {
+      0%, 100% { transform: scale(1.015, 0.98); }
+      50% { transform: scale(0.985, 1.02); }
+    }
+    @keyframes storm-hover {
+      0%, 100% { transform: translate(0.35px, 0.5px); }
+      50% { transform: translate(-0.35px, -0.7px); }
+    }
+    @keyframes charged-arms {
+      0%, 100% { transform: rotate(-0.9deg); }
+      50% { transform: rotate(0.9deg); }
+    }
+    @keyframes charge {
+      0%, 100% { opacity: 0.45; }
+      45% { opacity: 0.7; }
+      65% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spirit, .arm, .vine, .glow, .particle, .eyes, .ring, .cloud,
+      .body, .electric, .orbit, .moon, .nebula, .star { animation: none; }
+    }
+  </style>
+  <defs>
+    <!-- Ciężki cień rzucany na pulpit -->
+    <filter id="storm-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="1.4" flood-color="#030712" flood-opacity="0.8" />
+    </filter>
+    <!-- Poświata wyładowań elektrycznych -->
+    <filter id="lightning-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <g filter="url(#storm-shadow)">
+    <!-- 1. LEWITUJĄCY PIERŚCIEŃ RAIJINA Z BĘBNAMI TAIKO (Za plecami) -->
+    <g class="ring">
+      <!-- Zewnętrzny i wewnętrzny obrys pierścienia -->
+      <circle cx="68" cy="52" r="44" fill="none" stroke="#0f172a" stroke-width="6" />
+      <!-- Złota obręcz pierścienia -->
+      <circle cx="68" cy="52" r="44" fill="none" stroke="#d97706" stroke-width="3.5" />
+      <circle cx="68" cy="52" r="44" fill="none" stroke="#fde047" stroke-width="1.2" />
+      <!-- 5 Bębnów Taiko rozmieszczonych na łuku pierścienia -->
+      <!-- Bęben 1: Szczytowy (12:00) -->
+      <g transform="translate(68, 8)">
+        <circle cx="0" cy="0" r="8.5" fill="#0f172a" />
+        <circle cx="0" cy="0" r="6.8" fill="#b91c1c" />
+        <circle cx="0" cy="0" r="5" fill="#fef3c7" />
+        <!-- Symbol Tomoe (trzy wirujące łezki) -->
+        <circle cx="0" cy="-2" r="1.2" fill="#0f172a" />
+        <circle cx="-1.8" cy="1.3" r="1.2" fill="#0f172a" />
+        <circle cx="1.8" cy="1.3" r="1.2" fill="#0f172a" />
+      </g>
+      <!-- Bęben 2: Górny lewy (10:00) -->
+      <g transform="translate(30, 30)">
+        <circle cx="0" cy="0" r="8" fill="#0f172a" />
+        <circle cx="0" cy="0" r="6.3" fill="#b91c1c" />
+        <circle cx="0" cy="0" r="4.6" fill="#fef3c7" />
+        <circle cx="0" cy="-1.8" r="1.1" fill="#0f172a" />
+        <circle cx="-1.6" cy="1.2" r="1.1" fill="#0f172a" />
+        <circle cx="1.6" cy="1.2" r="1.1" fill="#0f172a" />
+      </g>
+      <!-- Bęben 3: Górny prawy (2:00) -->
+      <g transform="translate(106, 30)">
+        <circle cx="0" cy="0" r="8" fill="#0f172a" />
+        <circle cx="0" cy="0" r="6.3" fill="#b91c1c" />
+        <circle cx="0" cy="0" r="4.6" fill="#fef3c7" />
+        <circle cx="0" cy="-1.8" r="1.1" fill="#0f172a" />
+        <circle cx="-1.6" cy="1.2" r="1.1" fill="#0f172a" />
+        <circle cx="1.6" cy="1.2" r="1.1" fill="#0f172a" />
+      </g>
+      <!-- Bęben 4: Dolny lewy (8:30) -->
+      <g transform="translate(26, 66)">
+        <circle cx="0" cy="0" r="7.5" fill="#0f172a" />
+        <circle cx="0" cy="0" r="5.8" fill="#b91c1c" />
+        <circle cx="0" cy="0" r="4.2" fill="#fef3c7" />
+        <circle cx="0" cy="0" r="1.5" fill="#0f172a" />
+      </g>
+      <!-- Bęben 5: Dolny prawy (3:30) -->
+      <g transform="translate(110, 66)">
+        <circle cx="0" cy="0" r="7.5" fill="#0f172a" />
+        <circle cx="0" cy="0" r="5.8" fill="#b91c1c" />
+        <circle cx="0" cy="0" r="4.2" fill="#fef3c7" />
+        <circle cx="0" cy="0" r="1.5" fill="#0f172a" />
+      </g>
+    </g>
+    <!-- 2. BURZOWA CHMURA U PODSTAWY (Zamiast nóg - potężny wir chmur i piorunów) -->
+    <g class="cloud">
+      <!-- Obrys kłębowiska chmur -->
+      <path d="M 32 104 Q 20 106 22 117 Q 16 125 28 130 Q 42 136 56 132 Q 68 141 80 132 Q 94 136 108 130 Q 120 125 114 117 Q 116 106 104 104 Z" fill="#060919" />
+      <!-- Ciemnogranatowa baza chmury burzowej -->
+      <path d="M 34 105 Q 23 107 25 116 Q 19 124 30 128 Q 43 134 56 130 Q 68 138 80 130 Q 93 134 106 128 Q 117 124 111 116 Q 113 107 102 105 Z" fill="#1e1b4b" />
+      <!-- Średni granat / indygo (wypukłości kłębów) -->
+      <path d="M 38 106 Q 29 109 32 116 Q 28 122 39 124 Q 52 127 68 125 Q 84 127 97 124 Q 108 122 104 116 Q 107 109 98 106 Z" fill="#312e81" />
+      <!-- Rozświetlenie od wewnętrznych piorunów -->
+      <path d="M 46 112 Q 56 109 68 111 Q 80 109 90 112 Q 84 118 68 117 Q 52 118 46 112 Z" fill="#4f46e5" />
+    </g>
+    <g class="body">
+      <!-- 3. POTĘŻNY, SZEROKI KORPUS WŁADCY BURZY -->
+      <!-- Główny obrys tułowia i głowy -->
+      <path d="M 52 24 L 84 24 L 93 33 L 96 52 L 91 84 L 84 106 L 52 106 L 45 84 L 40 52 L 43 33 Z" fill="#060919" />
+      <!-- Ciemnogranatowe ciało (Głębia) -->
+      <path d="M 53 26 L 83 26 L 91 34 L 94 52 L 89 83 L 82 104 L 54 104 L 47 83 L 42 52 L 45 34 Z" fill="#172554" />
+      <!-- Królewski granat (Mięśnie klatki piersiowej i tułowia) -->
+      <path d="M 55 28 L 81 28 L 88 35 L 90 52 L 86 81 L 80 101 L 56 101 L 50 81 L 46 52 L 48 35 Z" fill="#1e3a8a" />
+      <!-- Jaśniejszy kobalt (Rozświetlenie od przodu) -->
+      <path d="M 57 44 L 79 44 L 84 53 L 81 74 L 75 88 L 61 88 L 55 74 L 52 53 Z" fill="#2563eb" />
+      <!-- Energetyczne żyły błyskawic na torsie -->
+      <g filter="url(#lightning-glow)" class="electric">
+        <polyline points="68,48 63,56 71,61 65,72 72,78" fill="none" stroke="#fde047" stroke-width="1.8" />
+        <polyline points="68,48 63,56 71,61 65,72" fill="none" stroke="#ffffff" stroke-width="0.8" />
+        <polyline points="56,55 61,60 58,66" fill="none" stroke="#facc15" stroke-width="1.2" />
+        <polyline points="80,55 75,60 78,66" fill="none" stroke="#facc15" stroke-width="1.2" />
+      </g>
+      <!-- Złoty pas bogów burzy (Shimenawa / ozdobna szarfa w talii) -->
+      <g>
+        <path d="M 46 84 Q 68 91 90 84 L 88 94 Q 68 100 48 94 Z" fill="#060919" />
+        <path d="M 48 86 Q 68 92 88 86 L 87 92 Q 68 98 49 92 Z" fill="#d97706" />
+        <path d="M 49 87 Q 68 93 87 87 L 86 90 Q 68 95 50 90 Z" fill="#fde047" />
+        <!-- Centralny medalion w pasie -->
+        <polygon points="68,85 74,91 68,97 62,91" fill="#060919" />
+        <polygon points="68,87 72,91 68,95 64,91" fill="#ef4444" />
+        <circle cx="68" cy="91" r="1.5" fill="#fef08a" />
+      </g>
+      <!-- 4. POTĘŻNE RĘCE I ZŁOTE NARAMIENNIKI Z SYMBOLAMI CHMUR -->
+      <!-- LEWA RĘKA + NARAMIENNIK -->
+      <g class="arm left">
+        <!-- Muskularne ramię -->
+        <path d="M 41 52 L 24 58 L 19 79 L 26 94 L 35 91 L 32 77 L 36 64 L 44 60 Z" fill="#060919" />
+        <path d="M 41 54 L 26 59 L 21 78 L 27 92 L 33 89 L 30 77 L 34 63 L 43 59 Z" fill="#1e3a8a" />
+        <!-- Złota karwasz/bransoleta na nadgarstku -->
+        <polygon points="21,81 31,79 33,85 23,87" fill="#d97706" />
+        <polygon points="22,82 30,80 31,83 23,85" fill="#fde047" />
+        <!-- Zaciśnięta pięść z iskrą -->
+        <circle cx="28" cy="91" r="5.5" fill="#060919" />
+        <circle cx="28" cy="91" r="4" fill="#2563eb" />
+        <!-- Wielki złoty naramiennik (Lewy) -->
+        <path d="M 18 46 Q 16 32 32 29 L 47 32 L 47 54 L 22 56 Z" fill="#060919" />
+        <path d="M 20 45 Q 19 34 32 31 L 45 34 L 45 52 L 24 54 Z" fill="#b45309" />
+        <path d="M 21 44 Q 21 35 32 33 L 44 35 L 44 49 L 25 51 Z" fill="#f59e0b" />
+        <!-- Złoty blask krawędzi -->
+        <path d="M 22 41 Q 22 35 32 34 L 43 36 L 43 39 L 32 37 Q 25 38 23 42 Z" fill="#fef08a" />
+        <!-- Grawerowany symbol chmury na naramienniku -->
+        <path d="M 28 45 Q 27 42 30 42 Q 32 39 35 41 Q 38 40 39 43 Q 41 44 39 46 L 29 46 Z" fill="#1e1b4b" />
+        <path d="M 29 45 Q 28 43 31 43 Q 32 40 35 42 Q 37 41 38 43 Q 39 44 38 45 Z" fill="#38bdf8" />
+        <g class="electric" filter="url(#lightning-glow)">
+          <polyline points="24,93 15,99 20,103 11,111" fill="none" stroke="#facc15" stroke-width="1.8" />
+          <polyline points="24,93 15,99 20,103" fill="none" stroke="#ffffff" stroke-width="0.8" />
+        </g>
+      </g>
+      <!-- PRAWA RĘKA + NARAMIENNIK -->
+      <g class="arm right">
+        <!-- Muskularne ramię -->
+        <path d="M 95 52 L 112 58 L 117 79 L 110 94 L 101 91 L 104 77 L 100 64 L 92 60 Z" fill="#060919" />
+        <path d="M 95 54 L 110 59 L 115 78 L 109 92 L 103 89 L 106 77 L 102 63 L 93 59 Z" fill="#1e3a8a" />
+        <!-- Złota bransoleta na nadgarstku -->
+        <polygon points="105,79 115,81 113,87 103,85" fill="#d97706" />
+        <polygon points="106,80 114,82 113,85 105,83" fill="#fde047" />
+        <!-- Zaciśnięta pięść -->
+        <circle cx="108" cy="91" r="5.5" fill="#060919" />
+        <circle cx="108" cy="91" r="4" fill="#2563eb" />
+        <!-- Wielki złoty naramiennik (Prawy) -->
+        <path d="M 118 46 Q 120 32 104 29 L 89 32 L 89 54 L 114 56 Z" fill="#060919" />
+        <path d="M 116 45 Q 117 34 104 31 L 91 34 L 91 52 L 112 54 Z" fill="#b45309" />
+        <path d="M 115 44 Q 115 35 104 33 L 92 35 L 92 49 L 111 51 Z" fill="#f59e0b" />
+        <!-- Złoty blask krawędzi -->
+        <path d="M 114 41 Q 114 35 104 34 L 93 36 L 93 39 L 104 37 Q 111 38 113 42 Z" fill="#fef08a" />
+        <!-- Grawerowany symbol chmury na naramienniku -->
+        <path d="M 108 45 Q 109 42 106 42 Q 104 39 101 41 Q 98 40 97 43 Q 95 44 97 46 L 107 46 Z" fill="#1e1b4b" />
+        <path d="M 107 45 Q 108 43 105 43 Q 104 40 101 42 Q 99 41 98 43 Q 97 44 98 45 Z" fill="#38bdf8" />
+        <g class="electric" filter="url(#lightning-glow)">
+          <polyline points="112,93 121,99 116,103 125,111" fill="none" stroke="#facc15" stroke-width="1.8" />
+          <polyline points="112,93 121,99 116,103" fill="none" stroke="#ffffff" stroke-width="0.8" />
+        </g>
+      </g>
+      <!-- 5. KORONA GROMU I TWARZ WŁADCY BURZY -->
+      <!-- Złoty diadem z piorunami na czole -->
+      <polygon points="48,26 68,30 88,26 86,31 68,34 50,31" fill="#060919" />
+      <polygon points="50,27 68,31 86,27 85,30 68,33 51,30" fill="#f59e0b" />
+      <!-- Centralny róg błyskawicy na czole -->
+      <polygon points="68,15 73,25 69,25 71,32 64,23 68,23" fill="#060919" />
+      <polygon points="68,17 71,24 68,24 70,30 65,24 68,24" fill="#fde047" />
+      <!-- Boczne rogi energetyczne -->
+      <polygon points="46,28 38,18 44,17 51,26" fill="#fde047" />
+      <polygon points="90,28 98,18 92,17 85,26" fill="#fde047" />
+      <g class="eyes">
+        <!-- Elektryzujące, żółto-białe oczy -->
+        <!-- Lewe oko -->
+        <rect x="56" y="36" width="5" height="6" rx="0.8" fill="#060919" />
+        <rect x="57" y="37" width="3.2" height="4.2" rx="0.4" fill="#fde047" filter="url(#lightning-glow)" class="electric" />
+        <rect x="57" y="37" width="1.5" height="1.8" rx="0.2" fill="#ffffff" />
+        <!-- Prawe oko -->
+        <rect x="75" y="36" width="5" height="6" rx="0.8" fill="#060919" />
+        <rect x="75.8" y="37" width="3.2" height="4.2" rx="0.4" fill="#fde047" filter="url(#lightning-glow)" class="electric" />
+        <rect x="75.8" y="37" width="1.5" height="1.8" rx="0.2" fill="#ffffff" />
+      </g>
+    </g>
+  </g>
+  <!-- 6. STATYCZNE WYŁADOWANIA I BŁYSKAWICE WOKÓŁ POSTACI -->
+  <g filter="url(#lightning-glow)" class="discharges">
+    <!-- Błyskawice strzelające z pięści -->
+    <!-- Łuki elektryczne przy pierścieniu i chmurach -->
+    <polyline points="14,50 9,56 14,61 10,68" fill="none" stroke="#fde047" stroke-width="1.4" class="electric" style="animation-delay: -0.0s" />
+    <polyline points="122,50 127,56 122,61 126,68" fill="none" stroke="#fde047" stroke-width="1.4" class="electric" style="animation-delay: -0.9s" />
+    <polyline points="42,126 48,133 44,138" fill="none" stroke="#38bdf8" stroke-width="1.5" class="electric" style="animation-delay: -1.8s" />
+    <polyline points="94,126 88,133 92,138" fill="none" stroke="#fde047" stroke-width="1.5" class="electric" style="animation-delay: -2.7s" />
+    <!-- Drobne iskry statyczne -->
+    <rect x="16" y="20" width="2" height="2" fill="#fde047" class="particle p0" />
+    <rect x="118" y="20" width="2" height="2" fill="#fde047" class="particle p1" />
+    <rect x="8" y="82" width="2" height="2" fill="#38bdf8" class="particle p2" />
+    <rect x="126" y="82" width="2" height="2" fill="#38bdf8" class="particle p3" />
+    <rect x="67" y="139" width="2" height="2" fill="#ffffff" class="particle p4" />
+  </g>
+</svg>

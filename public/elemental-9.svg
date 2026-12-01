@@ -1,0 +1,1570 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 184" width="100%" height="100%" style="image-rendering: pixelated;">
+  <title>Drifting cosmic spirit</title>
+  <style>
+    .spirit, .eyes, .planet, .latitude-track { transform-box: view-box; }
+    .spirit { animation: cosmic-hover 8.4s ease-in-out infinite; }
+    .eyes { transform-origin: 84px 88px; animation: blink 11s linear infinite; }
+    /* The orbital path is invisible. Matching copies place each moon behind/in front. */
+    .planet {
+      animation: var(--orbit-motion) var(--orbit-duration) linear infinite,
+                 front-depth var(--orbit-duration) steps(1, end) infinite;
+      animation-delay: var(--orbit-delay), var(--orbit-delay);
+    }
+    .planet.back { animation-name: var(--orbit-motion), back-depth; visibility: hidden; }
+    /* A wide, shallow silver orbit and a tighter, deeper gold orbit. */
+    .planet-0 {
+      --orbit-motion: silver-orbit; --orbit-duration: 12s; --orbit-delay: -6s;
+      transform: translate(12px, 92px);
+    }
+    .planet-1 {
+      --orbit-motion: gold-orbit; --orbit-duration: 10s; --orbit-delay: 0s;
+      transform: translate(149px, 92px);
+    }
+    /* Identical tiles meet at the loop boundary under the fixed sphere mask. */
+    /* Each feature keeps its latitude; equatorial features travel faster.
+       Duration = 18s + 50s * (distance from equator / sphere radius)^2. */
+    .latitude-track { animation: horizontal-spin var(--spin-duration) linear infinite; }
+    .star { animation: twinkle 6s ease-in-out infinite; }
+    @keyframes horizontal-spin {
+      from { transform: translateX(0); }
+      to { transform: translateX(-112px); }
+    }
+    @keyframes front-depth {
+      0% { visibility: visible; }
+      50% { visibility: hidden; }
+      100% { visibility: visible; }
+    }
+    @keyframes back-depth {
+      0% { visibility: hidden; }
+      50% { visibility: visible; }
+      100% { visibility: hidden; }
+    }
+    @keyframes cosmic-hover {
+      0%, 100% { transform: translate(-0.5px, 0.6px); }
+      50% { transform: translate(0.5px, -0.8px); }
+    }
+    @keyframes blink {
+      0%, 63%, 66%, 100% { transform: scaleY(1); }
+      64.5% { transform: scaleY(0.08); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes silver-orbit {
+      0% { transform: translate(156.0000px, 92.0000px); }
+      1.5625% { transform: translate(155.6533px, 94.1564px); }
+      3.125% { transform: translate(154.6165px, 96.2920px); }
+      4.6875% { transform: translate(152.8997px, 98.3863px); }
+      6.25% { transform: translate(150.5193px, 100.4190px); }
+      7.8125% { transform: translate(147.4983px, 102.3707px); }
+      9.375% { transform: translate(143.8658px, 104.2225px); }
+      10.9375% { transform: translate(139.6568px, 105.9567px); }
+      12.5% { transform: translate(134.9117px, 107.5563px); }
+      14.0625% { transform: translate(129.6763px, 109.0062px); }
+      15.625% { transform: translate(124.0011px, 110.2923px); }
+      17.1875% { transform: translate(117.9406px, 111.4023px); }
+      18.75% { transform: translate(111.5532px, 112.3253px); }
+      20.3125% { transform: translate(104.9005px, 113.0527px); }
+      21.875% { transform: translate(98.0465px, 113.5773px); }
+      23.4375% { transform: translate(91.0572px, 113.8941px); }
+      25% { transform: translate(84.0000px, 114.0000px); }
+      26.5625% { transform: translate(76.9428px, 113.8941px); }
+      28.125% { transform: translate(69.9535px, 113.5773px); }
+      29.6875% { transform: translate(63.0995px, 113.0527px); }
+      31.25% { transform: translate(56.4468px, 112.3253px); }
+      32.8125% { transform: translate(50.0594px, 111.4023px); }
+      34.375% { transform: translate(43.9989px, 110.2923px); }
+      35.9375% { transform: translate(38.3237px, 109.0062px); }
+      37.5% { transform: translate(33.0883px, 107.5563px); }
+      39.0625% { transform: translate(28.3432px, 105.9567px); }
+      40.625% { transform: translate(24.1342px, 104.2225px); }
+      42.1875% { transform: translate(20.5017px, 102.3707px); }
+      43.75% { transform: translate(17.4807px, 100.4190px); }
+      45.3125% { transform: translate(15.1003px, 98.3863px); }
+      46.875% { transform: translate(13.3835px, 96.2920px); }
+      48.4375% { transform: translate(12.3467px, 94.1564px); }
+      50% { transform: translate(12.0000px, 92.0000px); }
+      51.5625% { transform: translate(12.3467px, 89.8436px); }
+      53.125% { transform: translate(13.3835px, 87.7080px); }
+      54.6875% { transform: translate(15.1003px, 85.6137px); }
+      56.25% { transform: translate(17.4807px, 83.5810px); }
+      57.8125% { transform: translate(20.5017px, 81.6293px); }
+      59.375% { transform: translate(24.1342px, 79.7775px); }
+      60.9375% { transform: translate(28.3432px, 78.0433px); }
+      62.5% { transform: translate(33.0883px, 76.4437px); }
+      64.0625% { transform: translate(38.3237px, 74.9938px); }
+      65.625% { transform: translate(43.9989px, 73.7077px); }
+      67.1875% { transform: translate(50.0594px, 72.5977px); }
+      68.75% { transform: translate(56.4468px, 71.6747px); }
+      70.3125% { transform: translate(63.0995px, 70.9473px); }
+      71.875% { transform: translate(69.9535px, 70.4227px); }
+      73.4375% { transform: translate(76.9428px, 70.1059px); }
+      75% { transform: translate(84.0000px, 70.0000px); }
+      76.5625% { transform: translate(91.0572px, 70.1059px); }
+      78.125% { transform: translate(98.0465px, 70.4227px); }
+      79.6875% { transform: translate(104.9005px, 70.9473px); }
+      81.25% { transform: translate(111.5532px, 71.6747px); }
+      82.8125% { transform: translate(117.9406px, 72.5977px); }
+      84.375% { transform: translate(124.0011px, 73.7077px); }
+      85.9375% { transform: translate(129.6763px, 74.9938px); }
+      87.5% { transform: translate(134.9117px, 76.4437px); }
+      89.0625% { transform: translate(139.6568px, 78.0433px); }
+      90.625% { transform: translate(143.8658px, 79.7775px); }
+      92.1875% { transform: translate(147.4983px, 81.6293px); }
+      93.75% { transform: translate(150.5193px, 83.5810px); }
+      95.3125% { transform: translate(152.8997px, 85.6137px); }
+      96.875% { transform: translate(154.6165px, 87.7080px); }
+      98.4375% { transform: translate(155.6533px, 89.8436px); }
+      100% { transform: translate(156.0000px, 92.0000px); }
+    }
+    @keyframes gold-orbit {
+      0% { transform: translate(149.0000px, 92.0000px); }
+      1.5625% { transform: translate(148.6870px, 95.5286px); }
+      3.125% { transform: translate(147.7510px, 99.0233px); }
+      4.6875% { transform: translate(146.2011px, 102.4502px); }
+      6.25% { transform: translate(144.0522px, 105.7766px); }
+      7.8125% { transform: translate(141.3249px, 108.9703px); }
+      9.375% { transform: translate(138.0455px, 112.0005px); }
+      10.9375% { transform: translate(134.2457px, 114.8382px); }
+      12.5% { transform: translate(129.9619px, 117.4558px); }
+      14.0625% { transform: translate(125.2356px, 119.8284px); }
+      15.625% { transform: translate(120.1121px, 121.9329px); }
+      17.1875% { transform: translate(114.6408px, 123.7492px); }
+      18.75% { transform: translate(108.8744px, 125.2597px); }
+      20.3125% { transform: translate(102.8685px, 126.4499px); }
+      21.875% { transform: translate(96.6809px, 127.3083px); }
+      23.4375% { transform: translate(90.3711px, 127.8267px); }
+      25% { transform: translate(84.0000px, 128.0000px); }
+      26.5625% { transform: translate(77.6289px, 127.8267px); }
+      28.125% { transform: translate(71.3191px, 127.3083px); }
+      29.6875% { transform: translate(65.1315px, 126.4499px); }
+      31.25% { transform: translate(59.1256px, 125.2597px); }
+      32.8125% { transform: translate(53.3592px, 123.7492px); }
+      34.375% { transform: translate(47.8879px, 121.9329px); }
+      35.9375% { transform: translate(42.7644px, 119.8284px); }
+      37.5% { transform: translate(38.0381px, 117.4558px); }
+      39.0625% { transform: translate(33.7543px, 114.8382px); }
+      40.625% { transform: translate(29.9545px, 112.0005px); }
+      42.1875% { transform: translate(26.6751px, 108.9703px); }
+      43.75% { transform: translate(23.9478px, 105.7766px); }
+      45.3125% { transform: translate(21.7989px, 102.4502px); }
+      46.875% { transform: translate(20.2490px, 99.0233px); }
+      48.4375% { transform: translate(19.3130px, 95.5286px); }
+      50% { transform: translate(19.0000px, 92.0000px); }
+      51.5625% { transform: translate(19.3130px, 88.4714px); }
+      53.125% { transform: translate(20.2490px, 84.9767px); }
+      54.6875% { transform: translate(21.7989px, 81.5498px); }
+      56.25% { transform: translate(23.9478px, 78.2234px); }
+      57.8125% { transform: translate(26.6751px, 75.0297px); }
+      59.375% { transform: translate(29.9545px, 71.9995px); }
+      60.9375% { transform: translate(33.7543px, 69.1618px); }
+      62.5% { transform: translate(38.0381px, 66.5442px); }
+      64.0625% { transform: translate(42.7644px, 64.1716px); }
+      65.625% { transform: translate(47.8879px, 62.0671px); }
+      67.1875% { transform: translate(53.3592px, 60.2508px); }
+      68.75% { transform: translate(59.1256px, 58.7403px); }
+      70.3125% { transform: translate(65.1315px, 57.5501px); }
+      71.875% { transform: translate(71.3191px, 56.6917px); }
+      73.4375% { transform: translate(77.6289px, 56.1733px); }
+      75% { transform: translate(84.0000px, 56.0000px); }
+      76.5625% { transform: translate(90.3711px, 56.1733px); }
+      78.125% { transform: translate(96.6809px, 56.6917px); }
+      79.6875% { transform: translate(102.8685px, 57.5501px); }
+      81.25% { transform: translate(108.8744px, 58.7403px); }
+      82.8125% { transform: translate(114.6408px, 60.2508px); }
+      84.375% { transform: translate(120.1121px, 62.0671px); }
+      85.9375% { transform: translate(125.2356px, 64.1716px); }
+      87.5% { transform: translate(129.9619px, 66.5442px); }
+      89.0625% { transform: translate(134.2457px, 69.1618px); }
+      90.625% { transform: translate(138.0455px, 71.9995px); }
+      92.1875% { transform: translate(141.3249px, 75.0297px); }
+      93.75% { transform: translate(144.0522px, 78.2234px); }
+      95.3125% { transform: translate(146.2011px, 81.5498px); }
+      96.875% { transform: translate(147.7510px, 84.9767px); }
+      98.4375% { transform: translate(148.6870px, 88.4714px); }
+      100% { transform: translate(149.0000px, 92.0000px); }
+    }
+    .planet-2 {
+      --orbit-motion: cyan-orbit; --orbit-duration: 11s; --orbit-delay: -2.2s;
+      transform: translate(105.6312px, 120.5317px);
+    }
+    @keyframes cyan-orbit {
+      0% { transform: translate(154.0000px, 92.0000px); }
+      1.5625% { transform: translate(153.6629px, 94.9405px); }
+      3.125% { transform: translate(152.6550px, 97.8527px); }
+      4.6875% { transform: translate(150.9858px, 100.7085px); }
+      6.25% { transform: translate(148.6716px, 103.4805px); }
+      7.8125% { transform: translate(145.7345px, 106.1419px); }
+      9.375% { transform: translate(142.2029px, 108.6671px); }
+      10.9375% { transform: translate(138.1107px, 111.0318px); }
+      12.5% { transform: translate(133.4975px, 113.2132px); }
+      14.0625% { transform: translate(128.4075px, 115.1903px); }
+      15.625% { transform: translate(122.8899px, 116.9441px); }
+      17.1875% { transform: translate(116.9978px, 118.4576px); }
+      18.75% { transform: translate(110.7878px, 119.7164px); }
+      20.3125% { transform: translate(104.3199px, 120.7082px); }
+      21.875% { transform: translate(97.6563px, 121.4236px); }
+      23.4375% { transform: translate(90.8612px, 121.8555px); }
+      25% { transform: translate(84.0000px, 122.0000px); }
+      26.5625% { transform: translate(77.1388px, 121.8555px); }
+      28.125% { transform: translate(70.3437px, 121.4236px); }
+      29.6875% { transform: translate(63.6801px, 120.7082px); }
+      31.25% { transform: translate(57.2122px, 119.7164px); }
+      32.8125% { transform: translate(51.0022px, 118.4576px); }
+      34.375% { transform: translate(45.1101px, 116.9441px); }
+      35.9375% { transform: translate(39.5925px, 115.1903px); }
+      37.5% { transform: translate(34.5025px, 113.2132px); }
+      39.0625% { transform: translate(29.8893px, 111.0318px); }
+      40.625% { transform: translate(25.7971px, 108.6671px); }
+      42.1875% { transform: translate(22.2655px, 106.1419px); }
+      43.75% { transform: translate(19.3284px, 103.4805px); }
+      45.3125% { transform: translate(17.0142px, 100.7085px); }
+      46.875% { transform: translate(15.3450px, 97.8527px); }
+      48.4375% { transform: translate(14.3371px, 94.9405px); }
+      50% { transform: translate(14.0000px, 92.0000px); }
+      51.5625% { transform: translate(14.3371px, 89.0595px); }
+      53.125% { transform: translate(15.3450px, 86.1473px); }
+      54.6875% { transform: translate(17.0142px, 83.2915px); }
+      56.25% { transform: translate(19.3284px, 80.5195px); }
+      57.8125% { transform: translate(22.2655px, 77.8581px); }
+      59.375% { transform: translate(25.7971px, 75.3329px); }
+      60.9375% { transform: translate(29.8893px, 72.9682px); }
+      62.5% { transform: translate(34.5025px, 70.7868px); }
+      64.0625% { transform: translate(39.5925px, 68.8097px); }
+      65.625% { transform: translate(45.1101px, 67.0559px); }
+      67.1875% { transform: translate(51.0022px, 65.5424px); }
+      68.75% { transform: translate(57.2122px, 64.2836px); }
+      70.3125% { transform: translate(63.6801px, 63.2918px); }
+      71.875% { transform: translate(70.3437px, 62.5764px); }
+      73.4375% { transform: translate(77.1388px, 62.1445px); }
+      75% { transform: translate(84.0000px, 62.0000px); }
+      76.5625% { transform: translate(90.8612px, 62.1445px); }
+      78.125% { transform: translate(97.6563px, 62.5764px); }
+      79.6875% { transform: translate(104.3199px, 63.2918px); }
+      81.25% { transform: translate(110.7878px, 64.2836px); }
+      82.8125% { transform: translate(116.9978px, 65.5424px); }
+      84.375% { transform: translate(122.8899px, 67.0559px); }
+      85.9375% { transform: translate(128.4075px, 68.8097px); }
+      87.5% { transform: translate(133.4975px, 70.7868px); }
+      89.0625% { transform: translate(138.1107px, 72.9682px); }
+      90.625% { transform: translate(142.2029px, 75.3329px); }
+      92.1875% { transform: translate(145.7345px, 77.8581px); }
+      93.75% { transform: translate(148.6716px, 80.5195px); }
+      95.3125% { transform: translate(150.9858px, 83.2915px); }
+      96.875% { transform: translate(152.6550px, 86.1473px); }
+      98.4375% { transform: translate(153.6629px, 89.0595px); }
+      100% { transform: translate(154.0000px, 92.0000px); }
+    }
+    .planet-3 {
+      --orbit-motion: violet-orbit; --orbit-duration: 13s; --orbit-delay: -8.45s;
+      transform: translate(46.9695px, 129.2148px);
+    }
+    @keyframes violet-orbit {
+      0% { transform: translate(147.0000px, 92.0000px); }
+      1.5625% { transform: translate(146.6966px, 96.5088px); }
+      3.125% { transform: translate(145.7895px, 100.9742px); }
+      4.6875% { transform: translate(144.2872px, 105.3531px); }
+      6.25% { transform: translate(142.2044px, 109.6034px); }
+      7.8125% { transform: translate(139.5610px, 113.6842px); }
+      9.375% { transform: translate(136.3826px, 117.5562px); }
+      10.9375% { transform: translate(132.6997px, 121.1821px); }
+      12.5% { transform: translate(128.5477px, 124.5269px); }
+      14.0625% { transform: translate(123.9668px, 127.5585px); }
+      15.625% { transform: translate(119.0009px, 130.2476px); }
+      17.1875% { transform: translate(113.6980px, 132.5684px); }
+      18.75% { transform: translate(108.1091px, 134.4985px); }
+      20.3125% { transform: translate(102.2879px, 136.0193px); }
+      21.875% { transform: translate(96.2907px, 137.1161px); }
+      23.4375% { transform: translate(90.1751px, 137.7785px); }
+      25% { transform: translate(84.0000px, 138.0000px); }
+      26.5625% { transform: translate(77.8249px, 137.7785px); }
+      28.125% { transform: translate(71.7093px, 137.1161px); }
+      29.6875% { transform: translate(65.7121px, 136.0193px); }
+      31.25% { transform: translate(59.8909px, 134.4985px); }
+      32.8125% { transform: translate(54.3020px, 132.5684px); }
+      34.375% { transform: translate(48.9991px, 130.2476px); }
+      35.9375% { transform: translate(44.0332px, 127.5585px); }
+      37.5% { transform: translate(39.4523px, 124.5269px); }
+      39.0625% { transform: translate(35.3003px, 121.1821px); }
+      40.625% { transform: translate(31.6174px, 117.5562px); }
+      42.1875% { transform: translate(28.4390px, 113.6842px); }
+      43.75% { transform: translate(25.7956px, 109.6034px); }
+      45.3125% { transform: translate(23.7128px, 105.3531px); }
+      46.875% { transform: translate(22.2105px, 100.9742px); }
+      48.4375% { transform: translate(21.3034px, 96.5088px); }
+      50% { transform: translate(21.0000px, 92.0000px); }
+      51.5625% { transform: translate(21.3034px, 87.4912px); }
+      53.125% { transform: translate(22.2105px, 83.0258px); }
+      54.6875% { transform: translate(23.7128px, 78.6469px); }
+      56.25% { transform: translate(25.7956px, 74.3966px); }
+      57.8125% { transform: translate(28.4390px, 70.3158px); }
+      59.375% { transform: translate(31.6174px, 66.4438px); }
+      60.9375% { transform: translate(35.3003px, 62.8179px); }
+      62.5% { transform: translate(39.4523px, 59.4731px); }
+      64.0625% { transform: translate(44.0332px, 56.4415px); }
+      65.625% { transform: translate(48.9991px, 53.7524px); }
+      67.1875% { transform: translate(54.3020px, 51.4316px); }
+      68.75% { transform: translate(59.8909px, 49.5015px); }
+      70.3125% { transform: translate(65.7121px, 47.9807px); }
+      71.875% { transform: translate(71.7093px, 46.8839px); }
+      73.4375% { transform: translate(77.8249px, 46.2215px); }
+      75% { transform: translate(84.0000px, 46.0000px); }
+      76.5625% { transform: translate(90.1751px, 46.2215px); }
+      78.125% { transform: translate(96.2907px, 46.8839px); }
+      79.6875% { transform: translate(102.2879px, 47.9807px); }
+      81.25% { transform: translate(108.1091px, 49.5015px); }
+      82.8125% { transform: translate(113.6980px, 51.4316px); }
+      84.375% { transform: translate(119.0009px, 53.7524px); }
+      85.9375% { transform: translate(123.9668px, 56.4415px); }
+      87.5% { transform: translate(128.5477px, 59.4731px); }
+      89.0625% { transform: translate(132.6997px, 62.8179px); }
+      90.625% { transform: translate(136.3826px, 66.4438px); }
+      92.1875% { transform: translate(139.5610px, 70.3158px); }
+      93.75% { transform: translate(142.2044px, 74.3966px); }
+      95.3125% { transform: translate(144.2872px, 78.6469px); }
+      96.875% { transform: translate(145.7895px, 83.0258px); }
+      98.4375% { transform: translate(146.6966px, 87.4912px); }
+      100% { transform: translate(147.0000px, 92.0000px); }
+    }
+    .planet-4 {
+      --orbit-motion: coral-orbit; --orbit-duration: 9s; --orbit-delay: -6.3s;
+      transform: translate(61.1327px, 103.4127px);
+    }
+    @keyframes coral-orbit {
+      0% { transform: translate(158.0000px, 92.0000px); }
+      1.5625% { transform: translate(157.6437px, 93.1762px); }
+      3.125% { transform: translate(156.5781px, 94.3411px); }
+      4.6875% { transform: translate(154.8136px, 95.4834px); }
+      6.25% { transform: translate(152.3671px, 96.5922px); }
+      7.8125% { transform: translate(149.2622px, 97.6568px); }
+      9.375% { transform: translate(145.5288px, 98.6668px); }
+      10.9375% { transform: translate(141.2028px, 99.6127px); }
+      12.5% { transform: translate(136.3259px, 100.4853px); }
+      14.0625% { transform: translate(130.9451px, 101.2761px); }
+      15.625% { transform: translate(125.1122px, 101.9776px); }
+      17.1875% { transform: translate(118.8834px, 102.5831px); }
+      18.75% { transform: translate(112.3186px, 103.0866px); }
+      20.3125% { transform: translate(105.4811px, 103.4833px); }
+      21.875% { transform: translate(98.4367px, 103.7694px); }
+      23.4375% { transform: translate(91.2533px, 103.9422px); }
+      25% { transform: translate(84.0000px, 104.0000px); }
+      26.5625% { transform: translate(76.7467px, 103.9422px); }
+      28.125% { transform: translate(69.5633px, 103.7694px); }
+      29.6875% { transform: translate(62.5189px, 103.4833px); }
+      31.25% { transform: translate(55.6814px, 103.0866px); }
+      32.8125% { transform: translate(49.1166px, 102.5831px); }
+      34.375% { transform: translate(42.8878px, 101.9776px); }
+      35.9375% { transform: translate(37.0549px, 101.2761px); }
+      37.5% { transform: translate(31.6741px, 100.4853px); }
+      39.0625% { transform: translate(26.7972px, 99.6127px); }
+      40.625% { transform: translate(22.4712px, 98.6668px); }
+      42.1875% { transform: translate(18.7378px, 97.6568px); }
+      43.75% { transform: translate(15.6329px, 96.5922px); }
+      45.3125% { transform: translate(13.1864px, 95.4834px); }
+      46.875% { transform: translate(11.4219px, 94.3411px); }
+      48.4375% { transform: translate(10.3563px, 93.1762px); }
+      50% { transform: translate(10.0000px, 92.0000px); }
+      51.5625% { transform: translate(10.3563px, 90.8238px); }
+      53.125% { transform: translate(11.4219px, 89.6589px); }
+      54.6875% { transform: translate(13.1864px, 88.5166px); }
+      56.25% { transform: translate(15.6329px, 87.4078px); }
+      57.8125% { transform: translate(18.7378px, 86.3432px); }
+      59.375% { transform: translate(22.4712px, 85.3332px); }
+      60.9375% { transform: translate(26.7972px, 84.3873px); }
+      62.5% { transform: translate(31.6741px, 83.5147px); }
+      64.0625% { transform: translate(37.0549px, 82.7239px); }
+      65.625% { transform: translate(42.8878px, 82.0224px); }
+      67.1875% { transform: translate(49.1166px, 81.4169px); }
+      68.75% { transform: translate(55.6814px, 80.9134px); }
+      70.3125% { transform: translate(62.5189px, 80.5167px); }
+      71.875% { transform: translate(69.5633px, 80.2306px); }
+      73.4375% { transform: translate(76.7467px, 80.0578px); }
+      75% { transform: translate(84.0000px, 80.0000px); }
+      76.5625% { transform: translate(91.2533px, 80.0578px); }
+      78.125% { transform: translate(98.4367px, 80.2306px); }
+      79.6875% { transform: translate(105.4811px, 80.5167px); }
+      81.25% { transform: translate(112.3186px, 80.9134px); }
+      82.8125% { transform: translate(118.8834px, 81.4169px); }
+      84.375% { transform: translate(125.1122px, 82.0224px); }
+      85.9375% { transform: translate(130.9451px, 82.7239px); }
+      87.5% { transform: translate(136.3259px, 83.5147px); }
+      89.0625% { transform: translate(141.2028px, 84.3873px); }
+      90.625% { transform: translate(145.5288px, 85.3332px); }
+      92.1875% { transform: translate(149.2622px, 86.3432px); }
+      93.75% { transform: translate(152.3671px, 87.4078px); }
+      95.3125% { transform: translate(154.8136px, 88.5166px); }
+      96.875% { transform: translate(156.5781px, 89.6589px); }
+      98.4375% { transform: translate(157.6437px, 90.8238px); }
+      100% { transform: translate(158.0000px, 92.0000px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spirit, .eyes, .planet, .latitude-track, .star { animation: none; }
+      .planet.front { visibility: visible; }
+      .planet.back { visibility: hidden; }
+    }
+  </style>
+  <defs>
+    <!-- Ciężki cień pod całością -->
+    <filter id="cosmic-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="1.8" flood-color="#05010d" flood-opacity="0.85" />
+    </filter>
+    <!-- Poświata gwiazd, klejnotu i mgławicy -->
+    <filter id="nebula-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <!-- Maska przycinająca mgławice idealnie do wnętrza sfery -->
+    <clipPath id="sphere-clip">
+      <circle cx="84" cy="92" r="52" />
+    </clipPath>
+    <radialGradient id="galaxy-halo">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity=".65" />
+      <stop offset="45%" stop-color="#a78bfa" stop-opacity=".24" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyan-cloud">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".65" />
+      <stop offset="45%" stop-color="#22d3ee" stop-opacity=".24" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="rose-cloud">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity=".65" />
+      <stop offset="45%" stop-color="#f472b6" stop-opacity=".24" />
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g filter="url(#cosmic-shadow)" class="spirit">
+    <!-- 1. TYLNA CZĘŚĆ ORBITY KSIĘŻYCÓW (Za ciałem Avatara) -->
+    <g class="orbit">
+      <g>
+        <g class="planet planet-0 back">
+          <circle cx="0" cy="0" r="9.5" fill="#070214" />
+          <circle cx="0" cy="0" r="7.8" fill="#64748b" />
+          <circle cx="-1" cy="-1" r="6.8" fill="#cbd5e1" />
+          <circle cx="-2" cy="-2" r="4.5" fill="#f8fafc" />
+          <!-- Kratery na księżycu -->
+          <circle cx="2.5" cy="2" r="1.8" fill="#94a3b8" />
+          <circle cx="-2.5" cy="3" r="1.2" fill="#94a3b8" />
+          <circle cx="3" cy="-2.5" r="1.1" fill="#94a3b8" />
+        </g>
+        <g class="planet planet-1 back">
+          <circle cx="0" cy="0" r="8.5" fill="#070214" />
+          <circle cx="0" cy="0" r="6.8" fill="#b45309" />
+          <circle cx="-1" cy="-1" r="5.8" fill="#f59e0b" />
+          <circle cx="-2" cy="-2" r="3.8" fill="#fef08a" />
+          <!-- Kratery / pierścień księżyca -->
+          <circle cx="2" cy="1.8" r="1.5" fill="#d97706" />
+          <circle cx="-2" cy="2.5" r="1" fill="#d97706" />
+        </g>
+        <g class="planet planet-2 back">
+          <circle cx="0" cy="0" r="5.2" fill="#070214" />
+          <circle cx="0" cy="0" r="4.4" fill="#155e75" />
+          <circle cx="-0.55" cy="-0.55" r="4.050000000000001" fill="#22d3ee" />
+          <path d="M -2.86 -1 Q -1.82 -4.16 1.82 -2.34 L 0.78 -0.52 L -2.34 0 Z" fill="#a5f3fc" />
+          <path d="M -3.5 1 Q 0 2.3 3.5 1" fill="none" stroke="#155e75" stroke-width=".8" />
+          <path d="M -3.3 -1 Q 0 0.2 3.4 -1" fill="none" stroke="#a5f3fc" stroke-width=".6" />
+        </g>
+        <g class="planet planet-3 back">
+          <circle cx="0" cy="0" r="4.5" fill="#070214" />
+          <circle cx="0" cy="0" r="3.7" fill="#5b21b6" />
+          <circle cx="-0.55" cy="-0.55" r="3.35" fill="#a78bfa" />
+          <path d="M -2.475 -1 Q -1.575 -3.6 1.575 -2.025 L 0.675 -0.45 L -2.025 0 Z" fill="#ede9fe" />
+          <circle cx="1.1" cy="1" r="0.65" fill="#5b21b6" />
+          <circle cx="-1" cy="1.5" r="0.4" fill="#5b21b6" />
+        </g>
+        <g class="planet planet-4 back">
+          <circle cx="0" cy="0" r="3.7" fill="#070214" />
+          <circle cx="0" cy="0" r="2.9000000000000004" fill="#9f1239" />
+          <circle cx="-0.55" cy="-0.55" r="2.5500000000000003" fill="#fb7185" />
+          <path d="M -2.035 -1 Q -1.295 -2.96 1.295 -1.665 L 0.555 -0.37 L -1.665 0 Z" fill="#fecdd3" />
+          <circle cx="1.1" cy="1" r="0.65" fill="#9f1239" />
+          <circle cx="-1" cy="1.5" r="0.4" fill="#9f1239" />
+        </g>
+      </g>
+    </g>
+    <!-- 2. OGROMNA, KULISTA FORMA KOSMICZNA (Korpus) -->
+    <!-- Gruby zewnętrzny obrys pod pulpit -->
+    <circle cx="84" cy="92" r="55" fill="#070214" />
+    <!-- Złoto-fioletowa aura brzegowa -->
+    <circle cx="84" cy="92" r="53" fill="#2e1065" />
+    <!-- Wnętrze sfery wypełnione kosmosem (przycięte maską) -->
+    <g clip-path="url(#sphere-clip)">
+      <!-- Głębia wszechświata -->
+      <circle cx="84" cy="92" r="52" fill="#0f0524" />
+      <circle cx="76" cy="82" r="42" fill="#1e0b42" />
+      <g class="deep-nebulae">
+        <g class="latitude-track" style="--spin-duration: 38.137s" data-latitude-y="59">
+          <g transform="translate(-112, 0)">
+            <g>
+              <ellipse cx="62" cy="59" rx="24" ry="12" fill="url(#cyan-cloud)" opacity=".65" />
+              <path d="M 42 63 Q 56 53 77 58" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <ellipse cx="62" cy="59" rx="24" ry="12" fill="url(#cyan-cloud)" opacity=".65" />
+              <path d="M 42 63 Q 56 53 77 58" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <ellipse cx="62" cy="59" rx="24" ry="12" fill="url(#cyan-cloud)" opacity=".65" />
+              <path d="M 42 63 Q 56 53 77 58" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <ellipse cx="62" cy="59" rx="24" ry="12" fill="url(#cyan-cloud)" opacity=".65" />
+              <path d="M 42 63 Q 56 53 77 58" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 29.557s" data-latitude-y="117">
+          <g transform="translate(-112, 0)">
+            <g>
+              <ellipse cx="107" cy="117" rx="27" ry="14" fill="url(#rose-cloud)" opacity=".65" />
+              <path d="M 87 121 Q 101 111 122 116" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <ellipse cx="107" cy="117" rx="27" ry="14" fill="url(#rose-cloud)" opacity=".65" />
+              <path d="M 87 121 Q 101 111 122 116" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <ellipse cx="107" cy="117" rx="27" ry="14" fill="url(#rose-cloud)" opacity=".65" />
+              <path d="M 87 121 Q 101 111 122 116" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <ellipse cx="107" cy="117" rx="27" ry="14" fill="url(#rose-cloud)" opacity=".65" />
+              <path d="M 87 121 Q 101 111 122 116" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 20.663s" data-latitude-y="104">
+          <g transform="translate(-112, 0)">
+            <g>
+              <ellipse cx="43" cy="104" rx="18" ry="23" fill="url(#galaxy-halo)" opacity=".65" />
+              <path d="M 23 108 Q 37 98 58 103" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <ellipse cx="43" cy="104" rx="18" ry="23" fill="url(#galaxy-halo)" opacity=".65" />
+              <path d="M 23 108 Q 37 98 58 103" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <ellipse cx="43" cy="104" rx="18" ry="23" fill="url(#galaxy-halo)" opacity=".65" />
+              <path d="M 23 108 Q 37 98 58 103" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <ellipse cx="43" cy="104" rx="18" ry="23" fill="url(#galaxy-halo)" opacity=".65" />
+              <path d="M 23 108 Q 37 98 58 103" fill="none" stroke="#c4b5fd" stroke-width=".6" opacity=".18" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="nebula">
+        <g class="latitude-track" style="--spin-duration: 18.166s" data-latitude-y="89">
+          <g transform="translate(-112, 0)">
+            <path d="M 32 76 Q 62 56 92 78 T 140 68 L 140 105 Q 102 122 72 100 T 28 112 Z" fill="#4c1d95" opacity="0.85" />
+          </g>
+          <g transform="translate(0, 0)">
+            <path d="M 32 76 Q 62 56 92 78 T 140 68 L 140 105 Q 102 122 72 100 T 28 112 Z" fill="#4c1d95" opacity="0.85" />
+          </g>
+          <g transform="translate(112, 0)">
+            <path d="M 32 76 Q 62 56 92 78 T 140 68 L 140 105 Q 102 122 72 100 T 28 112 Z" fill="#4c1d95" opacity="0.85" />
+          </g>
+          <g transform="translate(224, 0)">
+            <path d="M 32 76 Q 62 56 92 78 T 140 68 L 140 105 Q 102 122 72 100 T 28 112 Z" fill="#4c1d95" opacity="0.85" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 19.498s" data-latitude-y="101">
+          <g transform="translate(-112, 0)">
+            <path d="M 36 92 Q 68 74 96 94 T 138 86 L 138 116 Q 98 128 66 110 T 30 120 Z" fill="#701a75" opacity="0.7" />
+          </g>
+          <g transform="translate(0, 0)">
+            <path d="M 36 92 Q 68 74 96 94 T 138 86 L 138 116 Q 98 128 66 110 T 30 120 Z" fill="#701a75" opacity="0.7" />
+          </g>
+          <g transform="translate(112, 0)">
+            <path d="M 36 92 Q 68 74 96 94 T 138 86 L 138 116 Q 98 128 66 110 T 30 120 Z" fill="#701a75" opacity="0.7" />
+          </g>
+          <g transform="translate(224, 0)">
+            <path d="M 36 92 Q 68 74 96 94 T 138 86 L 138 116 Q 98 128 66 110 T 30 120 Z" fill="#701a75" opacity="0.7" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 27.782s" data-latitude-y="69">
+          <g transform="translate(-112, 0)">
+            <path d="M 48 64 Q 82 52 114 72 Q 96 86 64 78 Z" fill="#0e7490" opacity="0.45" />
+          </g>
+          <g transform="translate(0, 0)">
+            <path d="M 48 64 Q 82 52 114 72 Q 96 86 64 78 Z" fill="#0e7490" opacity="0.45" />
+          </g>
+          <g transform="translate(112, 0)">
+            <path d="M 48 64 Q 82 52 114 72 Q 96 86 64 78 Z" fill="#0e7490" opacity="0.45" />
+          </g>
+          <g transform="translate(224, 0)">
+            <path d="M 48 64 Q 82 52 114 72 Q 96 86 64 78 Z" fill="#0e7490" opacity="0.45" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 18.074s" data-latitude-y="94">
+          <g transform="translate(-112, 0)">
+            <ellipse cx="84" cy="94" rx="34" ry="22" fill="#6d28d9" opacity="0.5" />
+          </g>
+          <g transform="translate(0, 0)">
+            <ellipse cx="84" cy="94" rx="34" ry="22" fill="#6d28d9" opacity="0.5" />
+          </g>
+          <g transform="translate(112, 0)">
+            <ellipse cx="84" cy="94" rx="34" ry="22" fill="#6d28d9" opacity="0.5" />
+          </g>
+          <g transform="translate(224, 0)">
+            <ellipse cx="84" cy="94" rx="34" ry="22" fill="#6d28d9" opacity="0.5" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 18.074s" data-latitude-y="94">
+          <g transform="translate(-112, 0)">
+            <ellipse cx="84" cy="94" rx="22" ry="13" fill="#a855f7" opacity="0.35" />
+          </g>
+          <g transform="translate(0, 0)">
+            <ellipse cx="84" cy="94" rx="22" ry="13" fill="#a855f7" opacity="0.35" />
+          </g>
+          <g transform="translate(112, 0)">
+            <ellipse cx="84" cy="94" rx="22" ry="13" fill="#a855f7" opacity="0.35" />
+          </g>
+          <g transform="translate(224, 0)">
+            <ellipse cx="84" cy="94" rx="22" ry="13" fill="#a855f7" opacity="0.35" />
+          </g>
+        </g>
+      </g>
+      <!-- Wewnętrzny cień u dołu nadający sferze trójwymiarową objętość -->
+      <path d="M 32 106 Q 84 134 136 106 L 136 146 L 32 146 Z" fill="#070214" opacity="0.65" />
+      <!-- Drobne gwiazdy i konstelacje wewnątrz ciała -->
+      <g class="starfield" fill="#ffffff" filter="url(#nebula-glow)">
+        <g class="latitude-track" style="--spin-duration: 26.950s" data-latitude-y="70">
+          <g transform="translate(-112, 0)">
+            <circle cx="52" cy="70" r="1.3" class="star" style="animation-delay: -0.00s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="52" cy="70" r="1.3" class="star" style="animation-delay: -0.00s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="52" cy="70" r="1.3" class="star" style="animation-delay: -0.00s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="52" cy="70" r="1.3" class="star" style="animation-delay: -0.00s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 28.651s" data-latitude-y="68">
+          <g transform="translate(-112, 0)">
+            <circle cx="114" cy="68" r="1.5" class="star" style="animation-delay: -0.73s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="114" cy="68" r="1.5" class="star" style="animation-delay: -0.73s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="114" cy="68" r="1.5" class="star" style="animation-delay: -0.73s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="114" cy="68" r="1.5" class="star" style="animation-delay: -0.73s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 19.849s" data-latitude-y="102">
+          <g transform="translate(-112, 0)">
+            <circle cx="46" cy="102" r="1.2" class="star" style="animation-delay: -1.46s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="46" cy="102" r="1.2" class="star" style="animation-delay: -1.46s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="46" cy="102" r="1.2" class="star" style="animation-delay: -1.46s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="46" cy="102" r="1.2" class="star" style="animation-delay: -1.46s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 20.663s" data-latitude-y="104">
+          <g transform="translate(-112, 0)">
+            <circle cx="120" cy="104" r="1.4" class="star" style="animation-delay: -2.19s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="120" cy="104" r="1.4" class="star" style="animation-delay: -2.19s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="120" cy="104" r="1.4" class="star" style="animation-delay: -2.19s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="120" cy="104" r="1.4" class="star" style="animation-delay: -2.19s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 36.935s" data-latitude-y="124">
+          <g transform="translate(-112, 0)">
+            <circle cx="66" cy="124" r="1.3" class="star" style="animation-delay: -2.92s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="66" cy="124" r="1.3" class="star" style="animation-delay: -2.92s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="66" cy="124" r="1.3" class="star" style="animation-delay: -2.92s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="66" cy="124" r="1.3" class="star" style="animation-delay: -2.92s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 34.642s" data-latitude-y="122">
+          <g transform="translate(-112, 0)">
+            <circle cx="104" cy="122" r="1.2" class="star" style="animation-delay: -3.65s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="104" cy="122" r="1.2" class="star" style="animation-delay: -3.65s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="104" cy="122" r="1.2" class="star" style="animation-delay: -3.65s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="104" cy="122" r="1.2" class="star" style="animation-delay: -3.65s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 36.935s" data-latitude-y="60">
+          <g transform="translate(-112, 0)">
+            <circle cx="84" cy="60" r="1.4" class="star" style="animation-delay: -4.38s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="84" cy="60" r="1.4" class="star" style="animation-delay: -4.38s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="84" cy="60" r="1.4" class="star" style="animation-delay: -4.38s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="84" cy="60" r="1.4" class="star" style="animation-delay: -4.38s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 19.183s" data-latitude-y="84">
+          <g transform="translate(-112, 0)">
+            <circle cx="58" cy="84" r="0.9" fill="#fde047" class="star" style="animation-delay: -5.11s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="58" cy="84" r="0.9" fill="#fde047" class="star" style="animation-delay: -5.11s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="58" cy="84" r="0.9" fill="#fde047" class="star" style="animation-delay: -5.11s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="58" cy="84" r="0.9" fill="#fde047" class="star" style="animation-delay: -5.11s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 18.666s" data-latitude-y="86">
+          <g transform="translate(-112, 0)">
+            <circle cx="110" cy="86" r="1" fill="#38bdf8" class="star" style="animation-delay: -5.84s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="110" cy="86" r="1" fill="#38bdf8" class="star" style="animation-delay: -5.84s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="110" cy="86" r="1" fill="#38bdf8" class="star" style="animation-delay: -5.84s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="110" cy="86" r="1" fill="#38bdf8" class="star" style="animation-delay: -5.84s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 25.396s" data-latitude-y="112">
+          <g transform="translate(-112, 0)">
+            <circle cx="74" cy="112" r="1.1" fill="#f472b6" class="star" style="animation-delay: -0.57s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="74" cy="112" r="1.1" fill="#f472b6" class="star" style="animation-delay: -0.57s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="74" cy="112" r="1.1" fill="#f472b6" class="star" style="animation-delay: -0.57s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="74" cy="112" r="1.1" fill="#f472b6" class="star" style="animation-delay: -0.57s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 26.950s" data-latitude-y="114">
+          <g transform="translate(-112, 0)">
+            <circle cx="96" cy="114" r="0.9" fill="#fde047" class="star" style="animation-delay: -1.30s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <circle cx="96" cy="114" r="0.9" fill="#fde047" class="star" style="animation-delay: -1.30s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <circle cx="96" cy="114" r="0.9" fill="#fde047" class="star" style="animation-delay: -1.30s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <circle cx="96" cy="114" r="0.9" fill="#fde047" class="star" style="animation-delay: -1.30s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 18.559s" data-latitude-y="86.5">
+          <g transform="translate(-112, 0)">
+            <polygon points="48,86 50,86 50,84 51,86 53,86 51,87 51,89 50,87 48,87" fill="#fef08a" class="star" style="animation-delay: -2.03s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <polygon points="48,86 50,86 50,84 51,86 53,86 51,87 51,89 50,87 48,87" fill="#fef08a" class="star" style="animation-delay: -2.03s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <polygon points="48,86 50,86 50,84 51,86 53,86 51,87 51,89 50,87 48,87" fill="#fef08a" class="star" style="animation-delay: -2.03s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <polygon points="48,86 50,86 50,84 51,86 53,86 51,87 51,89 50,87 48,87" fill="#fef08a" class="star" style="animation-delay: -2.03s" />
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 21.370s" data-latitude-y="78.5">
+          <g transform="translate(-112, 0)">
+            <polygon points="115,78 117,78 117,76 118,78 120,78 118,79 118,81 117,79 115,79" fill="#e0f2fe" class="star" style="animation-delay: -2.76s" />
+          </g>
+          <g transform="translate(0, 0)">
+            <polygon points="115,78 117,78 117,76 118,78 120,78 118,79 118,81 117,79 115,79" fill="#e0f2fe" class="star" style="animation-delay: -2.76s" />
+          </g>
+          <g transform="translate(112, 0)">
+            <polygon points="115,78 117,78 117,76 118,78 120,78 118,79 118,81 117,79 115,79" fill="#e0f2fe" class="star" style="animation-delay: -2.76s" />
+          </g>
+          <g transform="translate(224, 0)">
+            <polygon points="115,78 117,78 117,76 118,78 120,78 118,79 118,81 117,79 115,79" fill="#e0f2fe" class="star" style="animation-delay: -2.76s" />
+          </g>
+        </g>
+      </g>
+      <g class="deep-starfield">
+        <g class="latitude-track" style="--spin-duration: 57.127s" data-latitude-y="46">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="30.27" cy="48.42" r="0.40" fill="#ffffff" opacity="0.52" />
+              <circle cx="43.29" cy="47.13" r="0.37" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="55.44" cy="43.25" r="0.36" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="63.90" cy="47.56" r="0.39" fill="#fef3c7" opacity="0.39" />
+              <circle cx="79.73" cy="43.21" r="0.44" fill="#bae6fd" opacity="0.63" />
+              <circle cx="86.45" cy="47.95" r="0.24" fill="#e0f2fe" opacity="0.36" />
+              <circle cx="98.71" cy="43.06" r="0.23" fill="#bae6fd" opacity="0.61" />
+              <circle cx="114.52" cy="47.77" r="0.22" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="125.21" cy="47.74" r="0.35" fill="#fef3c7" opacity="0.49" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="30.27" cy="48.42" r="0.40" fill="#ffffff" opacity="0.52" />
+              <circle cx="43.29" cy="47.13" r="0.37" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="55.44" cy="43.25" r="0.36" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="63.90" cy="47.56" r="0.39" fill="#fef3c7" opacity="0.39" />
+              <circle cx="79.73" cy="43.21" r="0.44" fill="#bae6fd" opacity="0.63" />
+              <circle cx="86.45" cy="47.95" r="0.24" fill="#e0f2fe" opacity="0.36" />
+              <circle cx="98.71" cy="43.06" r="0.23" fill="#bae6fd" opacity="0.61" />
+              <circle cx="114.52" cy="47.77" r="0.22" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="125.21" cy="47.74" r="0.35" fill="#fef3c7" opacity="0.49" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="30.27" cy="48.42" r="0.40" fill="#ffffff" opacity="0.52" />
+              <circle cx="43.29" cy="47.13" r="0.37" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="55.44" cy="43.25" r="0.36" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="63.90" cy="47.56" r="0.39" fill="#fef3c7" opacity="0.39" />
+              <circle cx="79.73" cy="43.21" r="0.44" fill="#bae6fd" opacity="0.63" />
+              <circle cx="86.45" cy="47.95" r="0.24" fill="#e0f2fe" opacity="0.36" />
+              <circle cx="98.71" cy="43.06" r="0.23" fill="#bae6fd" opacity="0.61" />
+              <circle cx="114.52" cy="47.77" r="0.22" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="125.21" cy="47.74" r="0.35" fill="#fef3c7" opacity="0.49" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="30.27" cy="48.42" r="0.40" fill="#ffffff" opacity="0.52" />
+              <circle cx="43.29" cy="47.13" r="0.37" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="55.44" cy="43.25" r="0.36" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="63.90" cy="47.56" r="0.39" fill="#fef3c7" opacity="0.39" />
+              <circle cx="79.73" cy="43.21" r="0.44" fill="#bae6fd" opacity="0.63" />
+              <circle cx="86.45" cy="47.95" r="0.24" fill="#e0f2fe" opacity="0.36" />
+              <circle cx="98.71" cy="43.06" r="0.23" fill="#bae6fd" opacity="0.61" />
+              <circle cx="114.52" cy="47.77" r="0.22" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="125.21" cy="47.74" r="0.35" fill="#fef3c7" opacity="0.49" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 40.652s" data-latitude-y="57">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="28.77" cy="56.00" r="0.40" fill="#bae6fd" opacity="0.68" />
+              <circle cx="39.04" cy="58.30" r="0.31" fill="#ddd6fe" opacity="0.62" />
+              <circle cx="51.97" cy="59.08" r="0.48" fill="#ddd6fe" opacity="0.30" />
+              <circle cx="67.50" cy="58.71" r="0.45" fill="#bae6fd" opacity="0.29" />
+              <circle cx="75.95" cy="54.25" r="0.58" fill="#ffffff" opacity="0.53" />
+              <circle cx="91.18" cy="59.84" r="0.27" fill="#bae6fd" opacity="0.62" />
+              <circle cx="103.57" cy="54.68" r="0.52" fill="#ffffff" opacity="0.43" />
+              <circle cx="114.41" cy="56.59" r="0.32" fill="#fef3c7" opacity="0.37" />
+              <circle cx="122.73" cy="54.38" r="0.26" fill="#fef3c7" opacity="0.48" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="28.77" cy="56.00" r="0.40" fill="#bae6fd" opacity="0.68" />
+              <circle cx="39.04" cy="58.30" r="0.31" fill="#ddd6fe" opacity="0.62" />
+              <circle cx="51.97" cy="59.08" r="0.48" fill="#ddd6fe" opacity="0.30" />
+              <circle cx="67.50" cy="58.71" r="0.45" fill="#bae6fd" opacity="0.29" />
+              <circle cx="75.95" cy="54.25" r="0.58" fill="#ffffff" opacity="0.53" />
+              <circle cx="91.18" cy="59.84" r="0.27" fill="#bae6fd" opacity="0.62" />
+              <circle cx="103.57" cy="54.68" r="0.52" fill="#ffffff" opacity="0.43" />
+              <circle cx="114.41" cy="56.59" r="0.32" fill="#fef3c7" opacity="0.37" />
+              <circle cx="122.73" cy="54.38" r="0.26" fill="#fef3c7" opacity="0.48" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="28.77" cy="56.00" r="0.40" fill="#bae6fd" opacity="0.68" />
+              <circle cx="39.04" cy="58.30" r="0.31" fill="#ddd6fe" opacity="0.62" />
+              <circle cx="51.97" cy="59.08" r="0.48" fill="#ddd6fe" opacity="0.30" />
+              <circle cx="67.50" cy="58.71" r="0.45" fill="#bae6fd" opacity="0.29" />
+              <circle cx="75.95" cy="54.25" r="0.58" fill="#ffffff" opacity="0.53" />
+              <circle cx="91.18" cy="59.84" r="0.27" fill="#bae6fd" opacity="0.62" />
+              <circle cx="103.57" cy="54.68" r="0.52" fill="#ffffff" opacity="0.43" />
+              <circle cx="114.41" cy="56.59" r="0.32" fill="#fef3c7" opacity="0.37" />
+              <circle cx="122.73" cy="54.38" r="0.26" fill="#fef3c7" opacity="0.48" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="28.77" cy="56.00" r="0.40" fill="#bae6fd" opacity="0.68" />
+              <circle cx="39.04" cy="58.30" r="0.31" fill="#ddd6fe" opacity="0.62" />
+              <circle cx="51.97" cy="59.08" r="0.48" fill="#ddd6fe" opacity="0.30" />
+              <circle cx="67.50" cy="58.71" r="0.45" fill="#bae6fd" opacity="0.29" />
+              <circle cx="75.95" cy="54.25" r="0.58" fill="#ffffff" opacity="0.53" />
+              <circle cx="91.18" cy="59.84" r="0.27" fill="#bae6fd" opacity="0.62" />
+              <circle cx="103.57" cy="54.68" r="0.52" fill="#ffffff" opacity="0.43" />
+              <circle cx="114.41" cy="56.59" r="0.32" fill="#fef3c7" opacity="0.37" />
+              <circle cx="122.73" cy="54.38" r="0.26" fill="#fef3c7" opacity="0.48" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 28.651s" data-latitude-y="68">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="31.63" cy="69.77" r="0.54" fill="#ddd6fe" opacity="0.64" />
+              <circle cx="42.41" cy="65.09" r="0.47" fill="#fef3c7" opacity="0.34" />
+              <circle cx="54.24" cy="66.01" r="0.39" fill="#ffffff" opacity="0.61" />
+              <circle cx="64.17" cy="69.19" r="0.49" fill="#ffffff" opacity="0.30" />
+              <circle cx="75.35" cy="65.71" r="0.41" fill="#ffffff" opacity="0.53" />
+              <circle cx="90.05" cy="66.49" r="0.48" fill="#e0f2fe" opacity="0.62" />
+              <circle cx="102.24" cy="66.83" r="0.30" fill="#ddd6fe" opacity="0.35" />
+              <circle cx="115.01" cy="66.21" r="0.28" fill="#fef3c7" opacity="0.55" />
+              <circle cx="123.20" cy="65.54" r="0.32" fill="#bae6fd" opacity="0.46" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="31.63" cy="69.77" r="0.54" fill="#ddd6fe" opacity="0.64" />
+              <circle cx="42.41" cy="65.09" r="0.47" fill="#fef3c7" opacity="0.34" />
+              <circle cx="54.24" cy="66.01" r="0.39" fill="#ffffff" opacity="0.61" />
+              <circle cx="64.17" cy="69.19" r="0.49" fill="#ffffff" opacity="0.30" />
+              <circle cx="75.35" cy="65.71" r="0.41" fill="#ffffff" opacity="0.53" />
+              <circle cx="90.05" cy="66.49" r="0.48" fill="#e0f2fe" opacity="0.62" />
+              <circle cx="102.24" cy="66.83" r="0.30" fill="#ddd6fe" opacity="0.35" />
+              <circle cx="115.01" cy="66.21" r="0.28" fill="#fef3c7" opacity="0.55" />
+              <circle cx="123.20" cy="65.54" r="0.32" fill="#bae6fd" opacity="0.46" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="31.63" cy="69.77" r="0.54" fill="#ddd6fe" opacity="0.64" />
+              <circle cx="42.41" cy="65.09" r="0.47" fill="#fef3c7" opacity="0.34" />
+              <circle cx="54.24" cy="66.01" r="0.39" fill="#ffffff" opacity="0.61" />
+              <circle cx="64.17" cy="69.19" r="0.49" fill="#ffffff" opacity="0.30" />
+              <circle cx="75.35" cy="65.71" r="0.41" fill="#ffffff" opacity="0.53" />
+              <circle cx="90.05" cy="66.49" r="0.48" fill="#e0f2fe" opacity="0.62" />
+              <circle cx="102.24" cy="66.83" r="0.30" fill="#ddd6fe" opacity="0.35" />
+              <circle cx="115.01" cy="66.21" r="0.28" fill="#fef3c7" opacity="0.55" />
+              <circle cx="123.20" cy="65.54" r="0.32" fill="#bae6fd" opacity="0.46" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="31.63" cy="69.77" r="0.54" fill="#ddd6fe" opacity="0.64" />
+              <circle cx="42.41" cy="65.09" r="0.47" fill="#fef3c7" opacity="0.34" />
+              <circle cx="54.24" cy="66.01" r="0.39" fill="#ffffff" opacity="0.61" />
+              <circle cx="64.17" cy="69.19" r="0.49" fill="#ffffff" opacity="0.30" />
+              <circle cx="75.35" cy="65.71" r="0.41" fill="#ffffff" opacity="0.53" />
+              <circle cx="90.05" cy="66.49" r="0.48" fill="#e0f2fe" opacity="0.62" />
+              <circle cx="102.24" cy="66.83" r="0.30" fill="#ddd6fe" opacity="0.35" />
+              <circle cx="115.01" cy="66.21" r="0.28" fill="#fef3c7" opacity="0.55" />
+              <circle cx="123.20" cy="65.54" r="0.32" fill="#bae6fd" opacity="0.46" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 21.125s" data-latitude-y="79">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="30.67" cy="79.37" r="0.49" fill="#ddd6fe" opacity="0.45" />
+              <circle cx="42.23" cy="78.77" r="0.54" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="55.53" cy="77.12" r="0.51" fill="#bae6fd" opacity="0.55" />
+              <circle cx="63.75" cy="79.51" r="0.25" fill="#ffffff" opacity="0.47" />
+              <circle cx="74.80" cy="77.15" r="0.47" fill="#bae6fd" opacity="0.34" />
+              <circle cx="91.12" cy="78.81" r="0.32" fill="#bae6fd" opacity="0.67" />
+              <circle cx="99.21" cy="76.30" r="0.34" fill="#bae6fd" opacity="0.52" />
+              <circle cx="115.80" cy="76.51" r="0.51" fill="#bae6fd" opacity="0.56" />
+              <circle cx="126.49" cy="77.48" r="0.29" fill="#bae6fd" opacity="0.39" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="30.67" cy="79.37" r="0.49" fill="#ddd6fe" opacity="0.45" />
+              <circle cx="42.23" cy="78.77" r="0.54" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="55.53" cy="77.12" r="0.51" fill="#bae6fd" opacity="0.55" />
+              <circle cx="63.75" cy="79.51" r="0.25" fill="#ffffff" opacity="0.47" />
+              <circle cx="74.80" cy="77.15" r="0.47" fill="#bae6fd" opacity="0.34" />
+              <circle cx="91.12" cy="78.81" r="0.32" fill="#bae6fd" opacity="0.67" />
+              <circle cx="99.21" cy="76.30" r="0.34" fill="#bae6fd" opacity="0.52" />
+              <circle cx="115.80" cy="76.51" r="0.51" fill="#bae6fd" opacity="0.56" />
+              <circle cx="126.49" cy="77.48" r="0.29" fill="#bae6fd" opacity="0.39" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="30.67" cy="79.37" r="0.49" fill="#ddd6fe" opacity="0.45" />
+              <circle cx="42.23" cy="78.77" r="0.54" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="55.53" cy="77.12" r="0.51" fill="#bae6fd" opacity="0.55" />
+              <circle cx="63.75" cy="79.51" r="0.25" fill="#ffffff" opacity="0.47" />
+              <circle cx="74.80" cy="77.15" r="0.47" fill="#bae6fd" opacity="0.34" />
+              <circle cx="91.12" cy="78.81" r="0.32" fill="#bae6fd" opacity="0.67" />
+              <circle cx="99.21" cy="76.30" r="0.34" fill="#bae6fd" opacity="0.52" />
+              <circle cx="115.80" cy="76.51" r="0.51" fill="#bae6fd" opacity="0.56" />
+              <circle cx="126.49" cy="77.48" r="0.29" fill="#bae6fd" opacity="0.39" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="30.67" cy="79.37" r="0.49" fill="#ddd6fe" opacity="0.45" />
+              <circle cx="42.23" cy="78.77" r="0.54" fill="#e0f2fe" opacity="0.47" />
+              <circle cx="55.53" cy="77.12" r="0.51" fill="#bae6fd" opacity="0.55" />
+              <circle cx="63.75" cy="79.51" r="0.25" fill="#ffffff" opacity="0.47" />
+              <circle cx="74.80" cy="77.15" r="0.47" fill="#bae6fd" opacity="0.34" />
+              <circle cx="91.12" cy="78.81" r="0.32" fill="#bae6fd" opacity="0.67" />
+              <circle cx="99.21" cy="76.30" r="0.34" fill="#bae6fd" opacity="0.52" />
+              <circle cx="115.80" cy="76.51" r="0.51" fill="#bae6fd" opacity="0.56" />
+              <circle cx="126.49" cy="77.48" r="0.29" fill="#bae6fd" opacity="0.39" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 18.000s" data-latitude-y="92">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="27.95" cy="89.40" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="41.26" cy="93.81" r="0.43" fill="#e0f2fe" opacity="0.66" />
+              <circle cx="54.84" cy="90.36" r="0.23" fill="#ffffff" opacity="0.40" />
+              <circle cx="67.37" cy="91.68" r="0.36" fill="#fef3c7" opacity="0.44" />
+              <circle cx="76.39" cy="92.18" r="0.33" fill="#fef3c7" opacity="0.68" />
+              <circle cx="88.19" cy="90.27" r="0.25" fill="#e0f2fe" opacity="0.56" />
+              <circle cx="98.77" cy="93.27" r="0.44" fill="#ffffff" opacity="0.37" />
+              <circle cx="112.55" cy="90.87" r="0.24" fill="#ffffff" opacity="0.37" />
+              <circle cx="124.20" cy="94.49" r="0.38" fill="#ffffff" opacity="0.37" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="27.95" cy="89.40" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="41.26" cy="93.81" r="0.43" fill="#e0f2fe" opacity="0.66" />
+              <circle cx="54.84" cy="90.36" r="0.23" fill="#ffffff" opacity="0.40" />
+              <circle cx="67.37" cy="91.68" r="0.36" fill="#fef3c7" opacity="0.44" />
+              <circle cx="76.39" cy="92.18" r="0.33" fill="#fef3c7" opacity="0.68" />
+              <circle cx="88.19" cy="90.27" r="0.25" fill="#e0f2fe" opacity="0.56" />
+              <circle cx="98.77" cy="93.27" r="0.44" fill="#ffffff" opacity="0.37" />
+              <circle cx="112.55" cy="90.87" r="0.24" fill="#ffffff" opacity="0.37" />
+              <circle cx="124.20" cy="94.49" r="0.38" fill="#ffffff" opacity="0.37" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="27.95" cy="89.40" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="41.26" cy="93.81" r="0.43" fill="#e0f2fe" opacity="0.66" />
+              <circle cx="54.84" cy="90.36" r="0.23" fill="#ffffff" opacity="0.40" />
+              <circle cx="67.37" cy="91.68" r="0.36" fill="#fef3c7" opacity="0.44" />
+              <circle cx="76.39" cy="92.18" r="0.33" fill="#fef3c7" opacity="0.68" />
+              <circle cx="88.19" cy="90.27" r="0.25" fill="#e0f2fe" opacity="0.56" />
+              <circle cx="98.77" cy="93.27" r="0.44" fill="#ffffff" opacity="0.37" />
+              <circle cx="112.55" cy="90.87" r="0.24" fill="#ffffff" opacity="0.37" />
+              <circle cx="124.20" cy="94.49" r="0.38" fill="#ffffff" opacity="0.37" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="27.95" cy="89.40" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="41.26" cy="93.81" r="0.43" fill="#e0f2fe" opacity="0.66" />
+              <circle cx="54.84" cy="90.36" r="0.23" fill="#ffffff" opacity="0.40" />
+              <circle cx="67.37" cy="91.68" r="0.36" fill="#fef3c7" opacity="0.44" />
+              <circle cx="76.39" cy="92.18" r="0.33" fill="#fef3c7" opacity="0.68" />
+              <circle cx="88.19" cy="90.27" r="0.25" fill="#e0f2fe" opacity="0.56" />
+              <circle cx="98.77" cy="93.27" r="0.44" fill="#ffffff" opacity="0.37" />
+              <circle cx="112.55" cy="90.87" r="0.24" fill="#ffffff" opacity="0.37" />
+              <circle cx="124.20" cy="94.49" r="0.38" fill="#ffffff" opacity="0.37" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 21.125s" data-latitude-y="105">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="27.38" cy="104.67" r="0.56" fill="#ffffff" opacity="0.65" />
+              <circle cx="39.34" cy="102.63" r="0.30" fill="#ddd6fe" opacity="0.63" />
+              <circle cx="53.49" cy="106.65" r="0.47" fill="#e0f2fe" opacity="0.31" />
+              <circle cx="62.61" cy="103.70" r="0.43" fill="#e0f2fe" opacity="0.58" />
+              <circle cx="75.49" cy="106.94" r="0.55" fill="#ffffff" opacity="0.55" />
+              <circle cx="90.90" cy="102.12" r="0.24" fill="#fef3c7" opacity="0.49" />
+              <circle cx="101.36" cy="103.68" r="0.23" fill="#bae6fd" opacity="0.62" />
+              <circle cx="113.96" cy="106.61" r="0.35" fill="#e0f2fe" opacity="0.54" />
+              <circle cx="125.68" cy="107.20" r="0.50" fill="#e0f2fe" opacity="0.32" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="27.38" cy="104.67" r="0.56" fill="#ffffff" opacity="0.65" />
+              <circle cx="39.34" cy="102.63" r="0.30" fill="#ddd6fe" opacity="0.63" />
+              <circle cx="53.49" cy="106.65" r="0.47" fill="#e0f2fe" opacity="0.31" />
+              <circle cx="62.61" cy="103.70" r="0.43" fill="#e0f2fe" opacity="0.58" />
+              <circle cx="75.49" cy="106.94" r="0.55" fill="#ffffff" opacity="0.55" />
+              <circle cx="90.90" cy="102.12" r="0.24" fill="#fef3c7" opacity="0.49" />
+              <circle cx="101.36" cy="103.68" r="0.23" fill="#bae6fd" opacity="0.62" />
+              <circle cx="113.96" cy="106.61" r="0.35" fill="#e0f2fe" opacity="0.54" />
+              <circle cx="125.68" cy="107.20" r="0.50" fill="#e0f2fe" opacity="0.32" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="27.38" cy="104.67" r="0.56" fill="#ffffff" opacity="0.65" />
+              <circle cx="39.34" cy="102.63" r="0.30" fill="#ddd6fe" opacity="0.63" />
+              <circle cx="53.49" cy="106.65" r="0.47" fill="#e0f2fe" opacity="0.31" />
+              <circle cx="62.61" cy="103.70" r="0.43" fill="#e0f2fe" opacity="0.58" />
+              <circle cx="75.49" cy="106.94" r="0.55" fill="#ffffff" opacity="0.55" />
+              <circle cx="90.90" cy="102.12" r="0.24" fill="#fef3c7" opacity="0.49" />
+              <circle cx="101.36" cy="103.68" r="0.23" fill="#bae6fd" opacity="0.62" />
+              <circle cx="113.96" cy="106.61" r="0.35" fill="#e0f2fe" opacity="0.54" />
+              <circle cx="125.68" cy="107.20" r="0.50" fill="#e0f2fe" opacity="0.32" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="27.38" cy="104.67" r="0.56" fill="#ffffff" opacity="0.65" />
+              <circle cx="39.34" cy="102.63" r="0.30" fill="#ddd6fe" opacity="0.63" />
+              <circle cx="53.49" cy="106.65" r="0.47" fill="#e0f2fe" opacity="0.31" />
+              <circle cx="62.61" cy="103.70" r="0.43" fill="#e0f2fe" opacity="0.58" />
+              <circle cx="75.49" cy="106.94" r="0.55" fill="#ffffff" opacity="0.55" />
+              <circle cx="90.90" cy="102.12" r="0.24" fill="#fef3c7" opacity="0.49" />
+              <circle cx="101.36" cy="103.68" r="0.23" fill="#bae6fd" opacity="0.62" />
+              <circle cx="113.96" cy="106.61" r="0.35" fill="#e0f2fe" opacity="0.54" />
+              <circle cx="125.68" cy="107.20" r="0.50" fill="#e0f2fe" opacity="0.32" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 28.651s" data-latitude-y="116">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="27.30" cy="116.05" r="0.40" fill="#e0f2fe" opacity="0.57" />
+              <circle cx="43.03" cy="118.86" r="0.38" fill="#fef3c7" opacity="0.43" />
+              <circle cx="50.95" cy="117.03" r="0.23" fill="#fef3c7" opacity="0.59" />
+              <circle cx="67.75" cy="118.29" r="0.49" fill="#fef3c7" opacity="0.60" />
+              <circle cx="78.67" cy="113.03" r="0.38" fill="#fef3c7" opacity="0.64" />
+              <circle cx="88.78" cy="116.29" r="0.29" fill="#bae6fd" opacity="0.41" />
+              <circle cx="98.10" cy="113.98" r="0.35" fill="#ddd6fe" opacity="0.39" />
+              <circle cx="113.52" cy="114.04" r="0.49" fill="#fef3c7" opacity="0.32" />
+              <circle cx="125.04" cy="118.09" r="0.49" fill="#fef3c7" opacity="0.67" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="27.30" cy="116.05" r="0.40" fill="#e0f2fe" opacity="0.57" />
+              <circle cx="43.03" cy="118.86" r="0.38" fill="#fef3c7" opacity="0.43" />
+              <circle cx="50.95" cy="117.03" r="0.23" fill="#fef3c7" opacity="0.59" />
+              <circle cx="67.75" cy="118.29" r="0.49" fill="#fef3c7" opacity="0.60" />
+              <circle cx="78.67" cy="113.03" r="0.38" fill="#fef3c7" opacity="0.64" />
+              <circle cx="88.78" cy="116.29" r="0.29" fill="#bae6fd" opacity="0.41" />
+              <circle cx="98.10" cy="113.98" r="0.35" fill="#ddd6fe" opacity="0.39" />
+              <circle cx="113.52" cy="114.04" r="0.49" fill="#fef3c7" opacity="0.32" />
+              <circle cx="125.04" cy="118.09" r="0.49" fill="#fef3c7" opacity="0.67" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="27.30" cy="116.05" r="0.40" fill="#e0f2fe" opacity="0.57" />
+              <circle cx="43.03" cy="118.86" r="0.38" fill="#fef3c7" opacity="0.43" />
+              <circle cx="50.95" cy="117.03" r="0.23" fill="#fef3c7" opacity="0.59" />
+              <circle cx="67.75" cy="118.29" r="0.49" fill="#fef3c7" opacity="0.60" />
+              <circle cx="78.67" cy="113.03" r="0.38" fill="#fef3c7" opacity="0.64" />
+              <circle cx="88.78" cy="116.29" r="0.29" fill="#bae6fd" opacity="0.41" />
+              <circle cx="98.10" cy="113.98" r="0.35" fill="#ddd6fe" opacity="0.39" />
+              <circle cx="113.52" cy="114.04" r="0.49" fill="#fef3c7" opacity="0.32" />
+              <circle cx="125.04" cy="118.09" r="0.49" fill="#fef3c7" opacity="0.67" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="27.30" cy="116.05" r="0.40" fill="#e0f2fe" opacity="0.57" />
+              <circle cx="43.03" cy="118.86" r="0.38" fill="#fef3c7" opacity="0.43" />
+              <circle cx="50.95" cy="117.03" r="0.23" fill="#fef3c7" opacity="0.59" />
+              <circle cx="67.75" cy="118.29" r="0.49" fill="#fef3c7" opacity="0.60" />
+              <circle cx="78.67" cy="113.03" r="0.38" fill="#fef3c7" opacity="0.64" />
+              <circle cx="88.78" cy="116.29" r="0.29" fill="#bae6fd" opacity="0.41" />
+              <circle cx="98.10" cy="113.98" r="0.35" fill="#ddd6fe" opacity="0.39" />
+              <circle cx="113.52" cy="114.04" r="0.49" fill="#fef3c7" opacity="0.32" />
+              <circle cx="125.04" cy="118.09" r="0.49" fill="#fef3c7" opacity="0.67" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 40.652s" data-latitude-y="127">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="27.72" cy="125.70" r="0.23" fill="#fef3c7" opacity="0.52" />
+              <circle cx="43.44" cy="128.29" r="0.54" fill="#ffffff" opacity="0.33" />
+              <circle cx="54.32" cy="127.16" r="0.24" fill="#ddd6fe" opacity="0.50" />
+              <circle cx="66.65" cy="125.25" r="0.48" fill="#bae6fd" opacity="0.60" />
+              <circle cx="76.81" cy="128.22" r="0.42" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="87.95" cy="125.93" r="0.53" fill="#fef3c7" opacity="0.29" />
+              <circle cx="101.34" cy="127.96" r="0.28" fill="#e0f2fe" opacity="0.51" />
+              <circle cx="115.74" cy="124.70" r="0.47" fill="#ddd6fe" opacity="0.41" />
+              <circle cx="124.90" cy="126.70" r="0.33" fill="#e0f2fe" opacity="0.61" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="27.72" cy="125.70" r="0.23" fill="#fef3c7" opacity="0.52" />
+              <circle cx="43.44" cy="128.29" r="0.54" fill="#ffffff" opacity="0.33" />
+              <circle cx="54.32" cy="127.16" r="0.24" fill="#ddd6fe" opacity="0.50" />
+              <circle cx="66.65" cy="125.25" r="0.48" fill="#bae6fd" opacity="0.60" />
+              <circle cx="76.81" cy="128.22" r="0.42" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="87.95" cy="125.93" r="0.53" fill="#fef3c7" opacity="0.29" />
+              <circle cx="101.34" cy="127.96" r="0.28" fill="#e0f2fe" opacity="0.51" />
+              <circle cx="115.74" cy="124.70" r="0.47" fill="#ddd6fe" opacity="0.41" />
+              <circle cx="124.90" cy="126.70" r="0.33" fill="#e0f2fe" opacity="0.61" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="27.72" cy="125.70" r="0.23" fill="#fef3c7" opacity="0.52" />
+              <circle cx="43.44" cy="128.29" r="0.54" fill="#ffffff" opacity="0.33" />
+              <circle cx="54.32" cy="127.16" r="0.24" fill="#ddd6fe" opacity="0.50" />
+              <circle cx="66.65" cy="125.25" r="0.48" fill="#bae6fd" opacity="0.60" />
+              <circle cx="76.81" cy="128.22" r="0.42" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="87.95" cy="125.93" r="0.53" fill="#fef3c7" opacity="0.29" />
+              <circle cx="101.34" cy="127.96" r="0.28" fill="#e0f2fe" opacity="0.51" />
+              <circle cx="115.74" cy="124.70" r="0.47" fill="#ddd6fe" opacity="0.41" />
+              <circle cx="124.90" cy="126.70" r="0.33" fill="#e0f2fe" opacity="0.61" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="27.72" cy="125.70" r="0.23" fill="#fef3c7" opacity="0.52" />
+              <circle cx="43.44" cy="128.29" r="0.54" fill="#ffffff" opacity="0.33" />
+              <circle cx="54.32" cy="127.16" r="0.24" fill="#ddd6fe" opacity="0.50" />
+              <circle cx="66.65" cy="125.25" r="0.48" fill="#bae6fd" opacity="0.60" />
+              <circle cx="76.81" cy="128.22" r="0.42" fill="#e0f2fe" opacity="0.61" />
+              <circle cx="87.95" cy="125.93" r="0.53" fill="#fef3c7" opacity="0.29" />
+              <circle cx="101.34" cy="127.96" r="0.28" fill="#e0f2fe" opacity="0.51" />
+              <circle cx="115.74" cy="124.70" r="0.47" fill="#ddd6fe" opacity="0.41" />
+              <circle cx="124.90" cy="126.70" r="0.33" fill="#e0f2fe" opacity="0.61" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 55.445s" data-latitude-y="137">
+          <g transform="translate(-112, 0)">
+            <g>
+              <circle cx="28.31" cy="136.56" r="0.33" fill="#e0f2fe" opacity="0.55" />
+              <circle cx="39.74" cy="139.56" r="0.35" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="53.59" cy="134.91" r="0.45" fill="#bae6fd" opacity="0.66" />
+              <circle cx="62.73" cy="134.10" r="0.27" fill="#ffffff" opacity="0.43" />
+              <circle cx="74.64" cy="134.21" r="0.49" fill="#ffffff" opacity="0.36" />
+              <circle cx="89.77" cy="134.52" r="0.42" fill="#ffffff" opacity="0.44" />
+              <circle cx="99.24" cy="135.24" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="112.02" cy="139.49" r="0.51" fill="#fef3c7" opacity="0.34" />
+              <circle cx="125.68" cy="139.37" r="0.23" fill="#ddd6fe" opacity="0.31" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <circle cx="28.31" cy="136.56" r="0.33" fill="#e0f2fe" opacity="0.55" />
+              <circle cx="39.74" cy="139.56" r="0.35" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="53.59" cy="134.91" r="0.45" fill="#bae6fd" opacity="0.66" />
+              <circle cx="62.73" cy="134.10" r="0.27" fill="#ffffff" opacity="0.43" />
+              <circle cx="74.64" cy="134.21" r="0.49" fill="#ffffff" opacity="0.36" />
+              <circle cx="89.77" cy="134.52" r="0.42" fill="#ffffff" opacity="0.44" />
+              <circle cx="99.24" cy="135.24" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="112.02" cy="139.49" r="0.51" fill="#fef3c7" opacity="0.34" />
+              <circle cx="125.68" cy="139.37" r="0.23" fill="#ddd6fe" opacity="0.31" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <circle cx="28.31" cy="136.56" r="0.33" fill="#e0f2fe" opacity="0.55" />
+              <circle cx="39.74" cy="139.56" r="0.35" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="53.59" cy="134.91" r="0.45" fill="#bae6fd" opacity="0.66" />
+              <circle cx="62.73" cy="134.10" r="0.27" fill="#ffffff" opacity="0.43" />
+              <circle cx="74.64" cy="134.21" r="0.49" fill="#ffffff" opacity="0.36" />
+              <circle cx="89.77" cy="134.52" r="0.42" fill="#ffffff" opacity="0.44" />
+              <circle cx="99.24" cy="135.24" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="112.02" cy="139.49" r="0.51" fill="#fef3c7" opacity="0.34" />
+              <circle cx="125.68" cy="139.37" r="0.23" fill="#ddd6fe" opacity="0.31" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <circle cx="28.31" cy="136.56" r="0.33" fill="#e0f2fe" opacity="0.55" />
+              <circle cx="39.74" cy="139.56" r="0.35" fill="#e0f2fe" opacity="0.59" />
+              <circle cx="53.59" cy="134.91" r="0.45" fill="#bae6fd" opacity="0.66" />
+              <circle cx="62.73" cy="134.10" r="0.27" fill="#ffffff" opacity="0.43" />
+              <circle cx="74.64" cy="134.21" r="0.49" fill="#ffffff" opacity="0.36" />
+              <circle cx="89.77" cy="134.52" r="0.42" fill="#ffffff" opacity="0.44" />
+              <circle cx="99.24" cy="135.24" r="0.52" fill="#bae6fd" opacity="0.32" />
+              <circle cx="112.02" cy="139.49" r="0.51" fill="#fef3c7" opacity="0.34" />
+              <circle cx="125.68" cy="139.37" r="0.23" fill="#ddd6fe" opacity="0.31" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="distant-galaxies">
+        <g class="latitude-track" style="--spin-duration: 39.376s" data-latitude-y="58">
+          <g transform="translate(-112, 0)">
+            <g transform="translate(59, 58) rotate(-25) scale(0.85)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g transform="translate(59, 58) rotate(-25) scale(0.85)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g transform="translate(59, 58) rotate(-25) scale(0.85)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g transform="translate(59, 58) rotate(-25) scale(0.85)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 24.675s" data-latitude-y="111">
+          <g transform="translate(-112, 0)">
+            <g transform="translate(111, 111) rotate(22) scale(1)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g transform="translate(111, 111) rotate(22) scale(1)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g transform="translate(111, 111) rotate(22) scale(1)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g transform="translate(111, 111) rotate(22) scale(1)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 39.376s" data-latitude-y="126">
+          <g transform="translate(-112, 0)">
+            <g transform="translate(70, 126) rotate(-12) scale(0.65)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g transform="translate(70, 126) rotate(-12) scale(0.65)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g transform="translate(70, 126) rotate(-12) scale(0.65)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g transform="translate(70, 126) rotate(-12) scale(0.65)">
+              <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#galaxy-halo)" />
+              <path d="M -8 1 C -6 -4 5 -4 6 -1 C 7 2 -2 3 -3 1 C -4 -1 1 -2 2 0 C 3 2 -2 4 -7 3" fill="none" stroke="#c4b5fd" stroke-width=".75" opacity=".6" stroke-linecap="round" />
+              <ellipse cx="0" cy="0" rx="2.4" ry="0.9" fill="#f5d0fe" opacity=".75" />
+              <circle cx="0" cy="0" r=".6" fill="#fff7ed" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="constellations">
+        <g class="latitude-track" style="--spin-duration: 36.935s" data-latitude-y="60">
+          <g transform="translate(-112, 0)">
+            <g>
+              <polyline points="94,53 101,57 98,64 108,67" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="94" cy="53" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="101" cy="57" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="98" cy="64" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="108" cy="67" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <polyline points="94,53 101,57 98,64 108,67" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="94" cy="53" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="101" cy="57" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="98" cy="64" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="108" cy="67" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <polyline points="94,53 101,57 98,64 108,67" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="94" cy="53" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="101" cy="57" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="98" cy="64" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="108" cy="67" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <polyline points="94,53 101,57 98,64 108,67" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="94" cy="53" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="101" cy="57" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="98" cy="64" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="108" cy="67" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+        </g>
+        <g class="latitude-track" style="--spin-duration: 32.497s" data-latitude-y="120">
+          <g transform="translate(-112, 0)">
+            <g>
+              <polyline points="46,112 51,117 47,123 56,129" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="46" cy="112" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="51" cy="117" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="47" cy="123" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="56" cy="129" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(0, 0)">
+            <g>
+              <polyline points="46,112 51,117 47,123 56,129" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="46" cy="112" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="51" cy="117" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="47" cy="123" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="56" cy="129" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(112, 0)">
+            <g>
+              <polyline points="46,112 51,117 47,123 56,129" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="46" cy="112" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="51" cy="117" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="47" cy="123" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="56" cy="129" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+          <g transform="translate(224, 0)">
+            <g>
+              <polyline points="46,112 51,117 47,123 56,129" fill="none" stroke="#bae6fd" stroke-width=".45" opacity=".3" />
+              <circle cx="46" cy="112" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -0.0s" />
+              <circle cx="51" cy="117" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -1.3s" />
+              <circle cx="47" cy="123" r=".85" fill="#e0f2fe" class="star" style="animation-delay: -2.6s" />
+              <circle cx="56" cy="129" r=".65" fill="#e0f2fe" class="star" style="animation-delay: -3.9000000000000004s" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- 3. BOGATO ZDOBIONY ZŁOTY KOŁNIERZ (Oplatający dolną część sfery) -->
+    <!-- 5. PRZEDNIA CZĘŚĆ ORBITY I DWA ORBITUJĄCE KSIĘŻYCE -->
+    <g class="orbit">
+      <g>
+        <!-- KSIĘŻYC 1: Srebrzysto-błękitny (Po lewej stronie orbity) -->
+        <!-- KSIĘŻYC 2: Złoto-bursztynowy (Po prawej stronie orbity) -->
+        <g class="planet planet-0 front">
+          <circle cx="0" cy="0" r="9.5" fill="#070214" />
+          <circle cx="0" cy="0" r="7.8" fill="#64748b" />
+          <circle cx="-1" cy="-1" r="6.8" fill="#cbd5e1" />
+          <circle cx="-2" cy="-2" r="4.5" fill="#f8fafc" />
+          <!-- Kratery na księżycu -->
+          <circle cx="2.5" cy="2" r="1.8" fill="#94a3b8" />
+          <circle cx="-2.5" cy="3" r="1.2" fill="#94a3b8" />
+          <circle cx="3" cy="-2.5" r="1.1" fill="#94a3b8" />
+        </g>
+        <g class="planet planet-1 front">
+          <circle cx="0" cy="0" r="8.5" fill="#070214" />
+          <circle cx="0" cy="0" r="6.8" fill="#b45309" />
+          <circle cx="-1" cy="-1" r="5.8" fill="#f59e0b" />
+          <circle cx="-2" cy="-2" r="3.8" fill="#fef08a" />
+          <!-- Kratery / pierścień księżyca -->
+          <circle cx="2" cy="1.8" r="1.5" fill="#d97706" />
+          <circle cx="-2" cy="2.5" r="1" fill="#d97706" />
+        </g>
+        <g class="planet planet-2 front">
+          <circle cx="0" cy="0" r="5.2" fill="#070214" />
+          <circle cx="0" cy="0" r="4.4" fill="#155e75" />
+          <circle cx="-0.55" cy="-0.55" r="4.050000000000001" fill="#22d3ee" />
+          <path d="M -2.86 -1 Q -1.82 -4.16 1.82 -2.34 L 0.78 -0.52 L -2.34 0 Z" fill="#a5f3fc" />
+          <path d="M -3.5 1 Q 0 2.3 3.5 1" fill="none" stroke="#155e75" stroke-width=".8" />
+          <path d="M -3.3 -1 Q 0 0.2 3.4 -1" fill="none" stroke="#a5f3fc" stroke-width=".6" />
+        </g>
+        <g class="planet planet-3 front">
+          <circle cx="0" cy="0" r="4.5" fill="#070214" />
+          <circle cx="0" cy="0" r="3.7" fill="#5b21b6" />
+          <circle cx="-0.55" cy="-0.55" r="3.35" fill="#a78bfa" />
+          <path d="M -2.475 -1 Q -1.575 -3.6 1.575 -2.025 L 0.675 -0.45 L -2.025 0 Z" fill="#ede9fe" />
+          <circle cx="1.1" cy="1" r="0.65" fill="#5b21b6" />
+          <circle cx="-1" cy="1.5" r="0.4" fill="#5b21b6" />
+        </g>
+        <g class="planet planet-4 front">
+          <circle cx="0" cy="0" r="3.7" fill="#070214" />
+          <circle cx="0" cy="0" r="2.9000000000000004" fill="#9f1239" />
+          <circle cx="-0.55" cy="-0.55" r="2.5500000000000003" fill="#fb7185" />
+          <path d="M -2.035 -1 Q -1.295 -2.96 1.295 -1.665 L 0.555 -0.37 L -1.665 0 Z" fill="#fecdd3" />
+          <circle cx="1.1" cy="1" r="0.65" fill="#9f1239" />
+          <circle cx="-1" cy="1.5" r="0.4" fill="#9f1239" />
+        </g>
+      </g>
+    </g>
+    <!-- 6. BOSKIE, ŚWIECĄCE OCZY AVATARA -->
+    <g filter="url(#nebula-glow)" class="eyes">
+      <!-- Lewe oko -->
+      <rect x="65" y="84" width="6.5" height="8" rx="1.2" fill="#070214" />
+      <rect x="66.2" y="85.2" width="4.1" height="5.6" rx="0.6" fill="#38bdf8" />
+      <rect x="66.5" y="85.5" width="2" height="2.4" rx="0.3" fill="#ffffff" />
+      <!-- Prawe oko -->
+      <rect x="96.5" y="84" width="6.5" height="8" rx="1.2" fill="#070214" />
+      <rect x="97.7" y="85.2" width="4.1" height="5.6" rx="0.6" fill="#38bdf8" />
+      <rect x="98" y="85.5" width="2" height="2.4" rx="0.3" fill="#ffffff" />
+    </g>
+  </g>
+  <!-- 7. GWIAZDY I PYŁ KOSMICZNY WOKÓŁ AVATARA -->
+</svg>

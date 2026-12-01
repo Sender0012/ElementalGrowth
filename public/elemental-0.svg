@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%" style="image-rendering: pixelated;">
+  <title>Floating blue elemental</title>
+  <style>
+    /* View-box origins keep every layer aligned, including in an img element. */
+    .float, .body, .eyes, .spark { transform-box: view-box; }
+    .float { transform-origin: 16px 17px; animation: drift 7.6s ease-in-out infinite; }
+    .body { transform-origin: 16px 19px; animation: breathe 4.8s ease-in-out infinite; }
+    .flame { animation: flame-flow 4.8s ease-in-out infinite; }
+    .core { animation: core-flow 4.8s ease-in-out infinite; }
+    .glint { animation: glint-flow 4.8s ease-in-out infinite; }
+    .eyes { transform-origin: 16px 19.6px; animation: gaze 7.6s ease-in-out infinite; }
+    .spark { animation: spark-drift 5.6s ease-in-out infinite; }
+    .spark-a { --dx: -0.7px; --dy: -1px; animation-delay: -1.2s; }
+    .spark-b { --dx: 0.9px; --dy: -0.8px; animation-duration: 6.4s; animation-delay: -3.1s; }
+    .spark-c { --dx: -0.8px; --dy: 0.65px; animation-duration: 5.2s; animation-delay: -2.4s; }
+    .spark-d { --dx: 0.7px; --dy: 0.8px; animation-duration: 6s; animation-delay: -4.3s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(0.45px, -0.45px) rotate(1.5deg); }
+      50% { transform: translate(0, 0.35px) rotate(0deg); }
+      75% { transform: translate(-0.45px, -0.2px) rotate(-1.5deg); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1, 1); }
+      25% { transform: scale(1.035, 0.965); }
+      50% { transform: scale(0.985, 1.025); }
+      75% { transform: scale(1.02, 0.985); }
+    }
+    /* Matching angular vertices keep the faceted flame morph seamless. */
+    @keyframes flame-flow {
+      0%, 100% { d: path("M 16.8 3.2 L 16.75 6.25 L 18.75 9.5 L 21.75 12.5 L 23.75 15.75 L 24.5 19.25 L 24 22.5 L 22.5 25.25 L 19.5 27.25 L 16 27.75 L 12.5 27.25 L 9.5 25.25 L 8 22.5 L 7.5 19 L 8.5 15.5 L 10.5 12.25 L 12.25 10.25 L 13.25 8.25 L 13.5 6.25 L 14.5 5.25 L 15.75 4.25 L 16.75 3.25 Z"); }
+      33% { d: path("M 18.1 3.8 L 17.25 6.75 L 18.5 9.5 L 21.5 12.25 L 23.75 15.5 L 24.75 19.25 L 24 23 L 22.25 25.5 L 19.25 27 L 15.75 27.75 L 12.25 27 L 9.5 25.25 L 7.75 22.25 L 7.75 18.75 L 8.75 15.25 L 11 12 L 12.75 10.25 L 14 8.5 L 14 6.5 L 15.5 5.75 L 16.75 4.75 L 18 3.75 Z"); }
+      66% { d: path("M 15.5 3.5 L 16.25 6.5 L 19 9.5 L 22 13 L 23.75 16 L 24.5 19.25 L 24.25 22.25 L 22.5 25.25 L 19.75 27.25 L 16.25 27.75 L 12.75 27.25 L 9.75 25.5 L 8 22.75 L 7.25 19.25 L 8 15.75 L 10 12.5 L 11.75 10.25 L 12.75 8.25 L 12.75 6 L 13.75 5.25 L 14.5 4.25 L 15.5 3.5 Z"); }
+    }
+    @keyframes core-flow {
+      0%, 100% { d: path("M 16.2 7.5 L 16.5 10 L 18 12.5 L 20.25 15.25 L 21.5 17.75 L 21.75 20.25 L 21.25 22.75 L 20 24.75 L 18 25.75 L 16 26.25 L 14 25.75 L 12 24.75 L 10.75 22.75 L 10.25 20.25 L 10.75 17.5 L 12.25 14.75 L 13.75 12.5 L 15 10.25 L 16.25 7.5 Z"); opacity: 1; }
+      33% { d: path("M 17.1 8 L 16.75 10.5 L 18.25 12.75 L 20.5 15 L 21.5 17.75 L 21.75 20.5 L 21 23 L 19.75 24.75 L 18 25.75 L 15.75 26 L 13.75 25.75 L 12 24.5 L 10.75 22.5 L 10.5 20 L 11.25 17.25 L 12.5 14.5 L 14.25 12.5 L 15.75 10.5 L 17 8 Z"); opacity: 0.88; }
+      66% { d: path("M 15.5 7.8 L 16.25 10 L 18 12.5 L 20 15.5 L 21.25 17.75 L 21.75 20.25 L 21.5 22.5 L 20 24.5 L 18.25 25.75 L 16.25 26.25 L 14 25.75 L 12.25 24.75 L 11 23 L 10.25 20.5 L 10.5 17.75 L 11.75 15 L 13.25 12.75 L 14.5 10.25 L 15.5 7.75 Z"); opacity: 0.96; }
+    }
+    @keyframes glint-flow {
+      0%, 100% { d: path("M 11.4 14.5 L 10.25 17 L 9.75 19.25 L 10 21.75"); opacity: 0.8; }
+      33% { d: path("M 11.9 14.4 L 10.5 16.5 L 9.75 19 L 9.75 21.5"); opacity: 0.6; }
+      66% { d: path("M 10.9 14.7 L 9.75 17.25 L 9.5 19.5 L 10 22"); opacity: 0.9; }
+    }
+    @keyframes gaze {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(0.2px, -0.12px); }
+      50% { transform: translate(0, 0.15px); }
+      75% { transform: translate(-0.2px, 0); }
+    }
+    @keyframes spark-drift {
+      0%, 100% { transform: translate(0, 0); opacity: 0.8; }
+      50% { transform: translate(var(--dx), var(--dy)); opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float, .body, .flame, .core, .glint, .eyes, .spark { animation: none; }
+    }
+  </style>
+  <defs>
+    <filter id="ether-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.45" flood-color="#062136" flood-opacity="0.6" />
+    </filter>
+  </defs>
+  <g class="float">
+    <g filter="url(#ether-glow)">
+      <g class="body">
+        <!-- 1. ORGANICZNA, FALUJĄCA SYLWETKA BŁĘDNEGO OGNIKA (Will-o'-the-Wisp) -->
+        <path class="flame" d="M 16.8 3.2 L 16.75 6.25 L 18.75 9.5 L 21.75 12.5 L 23.75 15.75 L 24.5 19.25 L 24 22.5 L 22.5 25.25 L 19.5 27.25 L 16 27.75 L 12.5 27.25 L 9.5 25.25 L 8 22.5 L 7.5 19 L 8.5 15.5 L 10.5 12.25 L 12.25 10.25 L 13.25 8.25 L 13.5 6.25 L 14.5 5.25 L 15.75 4.25 L 16.75 3.25 Z" fill="#0369a1" stroke="#062136" stroke-width="1.35" stroke-linejoin="miter" />
+        <!-- 2. WEWNĘTRZNA WARSTWA ETERU I ŚWIETLISTY RDZEŃ -->
+        <path class="core" d="M 16.2 7.5 L 16.5 10 L 18 12.5 L 20.25 15.25 L 21.5 17.75 L 21.75 20.25 L 21.25 22.75 L 20 24.75 L 18 25.75 L 16 26.25 L 14 25.75 L 12 24.75 L 10.75 22.75 L 10.25 20.25 L 10.75 17.5 L 12.25 14.75 L 13.75 12.5 L 15 10.25 L 16.25 7.5 Z" fill="#38bdf8" />
+        <path d="M 16 12 L 18.5 15 L 19.75 18 L 19.5 22 L 18 24 L 14 24 L 12.5 22 L 12.25 18 L 14 15 Z" fill="#7dd3fc" />
+        <path d="M 15 22 L 17.75 22 L 18.5 23.5 L 17 25 L 15 25 L 13.5 23.5 Z" fill="#bae6fd" />
+        <!-- Angular pale-blue edge highlight -->
+        <path class="glint" d="M 11.4 14.5 L 10.25 17 L 9.75 19.25 L 10 21.75" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-linecap="square" opacity="0.8" stroke-linejoin="miter" />
+        <!-- 3. SPOKOJNE, TAJEMNICZE OCZY (Spójne z Kroplą Rosy, bez "cute" dodatków) -->
+        <g class="eyes">
+          <rect x="12.375" y="18.45" width="1.65" height="2.3" rx="0.3" fill="#062136" />
+          <rect x="12.375" y="18.45" width="0.65" height="0.8" rx="0.12" fill="#ffffff" />
+          <rect x="17.975" y="18.45" width="1.65" height="2.3" rx="0.3" fill="#062136" />
+          <rect x="17.975" y="18.45" width="0.65" height="0.8" rx="0.12" fill="#ffffff" />
+        </g>
+      </g>
+    </g>
+    <!-- 4. DROBNE OGONKI ETERU UNOSZĄCE SIĘ Z OGNIKA -->
+    <g fill="#7dd3fc">
+      <rect class="spark spark-a" opacity="0.8" x="11.675" y="4.275" width="1.05" height="1.05" />
+      <rect class="spark spark-b" fill="#bae6fd" opacity="0.85" x="20.8625" y="7.5625" width="1.275" height="1.275" />
+      <rect class="spark spark-c" opacity="0.65" x="6.75" y="14.05" width="0.9" height="0.9" />
+      <rect class="spark spark-d" opacity="0.7" x="24.7125" y="16.3125" width="0.975" height="0.975" />
+    </g>
+  </g>
+</svg>

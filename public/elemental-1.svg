@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="100%" height="100%" style="image-rendering: pixelated;">
+
+  <title>Hovering fire elemental</title>
+  <style>
+    /* Keep the halo rigid; only the flame and face share the breathing scale. */
+    .float, .body, .halo, .face, .eyes, .spark { transform-box: view-box; }
+    .float { transform-origin: 27.5px 29px; animation: hover 6.8s ease-in-out infinite; }
+    .body, .face { transform-origin: 27.5px 32px; animation: breathe 3.6s ease-in-out infinite; }
+    .halo { transform-origin: 27.5px 11px; animation: halo-bob 3.6s ease-in-out infinite; }
+    .eyes { transform-origin: 27.5px 30.75px; animation: blink 7.4s linear infinite; }
+    .flame-0 { animation: flame-0 3.6s ease-in-out infinite; }
+    .flame-1 { animation: flame-1 3.6s ease-in-out infinite; }
+    .flame-2 { animation: flame-2 3.6s ease-in-out -0.12s infinite; }
+    .flame-3 { animation: flame-3 3.6s ease-in-out -0.26s infinite; }
+    .flame-4 { animation: flame-4 3.6s ease-in-out -0.4s infinite; }
+    .spark { animation: ember-rise 3.4s linear infinite; }
+    .spark-0 { --dx: -1.4px; --dy: -3.5px; animation-delay: -0.5s; }
+    .spark-1 { --dx: 1.6px; --dy: -3px; animation-duration: 3.8s; animation-delay: -2.1s; }
+    .spark-2 { --dx: 1.2px; --dy: -4px; animation-duration: 3.1s; animation-delay: -1.2s; }
+    .spark-3 { --dx: -1.5px; --dy: -3.8px; animation-duration: 4.1s; animation-delay: -3s; }
+    .spark-4 { --dx: 0.8px; --dy: -1.8px; animation-duration: 2.9s; animation-delay: -1.8s; }
+    @keyframes hover {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(0.65px, -0.6px) rotate(0.8deg); }
+      50% { transform: translate(0, 0.5px) rotate(0deg); }
+      75% { transform: translate(-0.65px, -0.25px) rotate(-0.8deg); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1, 1); }
+      25% { transform: scale(1.025, 0.975); }
+      65% { transform: scale(0.975, 1.025); }
+    }
+    /* Identical timing on both halves keeps the metal ring connected. */
+    @keyframes halo-bob {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      30% { transform: translate(0.2px, 0.45px) rotate(1.5deg); }
+      70% { transform: translate(-0.2px, -0.4px) rotate(-1.5deg); }
+    }
+    @keyframes blink {
+      0%, 43%, 46%, 100% { transform: scaleY(1); }
+      44.5% { transform: scaleY(0.08); }
+    }
+    /* Invisible at the loop boundary so each ember can respawn seamlessly. */
+    @keyframes ember-rise {
+      0% { transform: translate(0, 0); opacity: 0; }
+      20% { transform: translate(calc(var(--dx) * 0.15), calc(var(--dy) * 0.2)); opacity: 0.9; }
+      65% { transform: translate(calc(var(--dx) * 0.8), calc(var(--dy) * 0.65)); opacity: 0.65; }
+      100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+    }
+    @keyframes flame-0 {
+      0%, 100% { d: path("M 27 6 L 29 6 L 30 8 L 31 10 L 31 12 L 32 13 L 34 15 L 36 17 L 38 19 L 40 22 L 41 25 L 42 29 L 42 34 L 41 38 L 39 42 L 37 45 L 34 47 L 30 49 L 25 49 L 21 47 L 18 45 L 16 42 L 14 38 L 13 34 L 13 29 L 14 25 L 16 21 L 18 18 L 20 16 L 22 14 L 23 12 L 24 10 L 25 8 Z"); }
+      30% { d: path("M 28.150 5.455 L 30.150 5.471 L 30.973 7.522 L 31.811 9.572 L 31.664 11.615 L 32.596 12.645 L 34.471 14.704 L 36.372 16.763 L 38.299 18.822 L 40.217 21.904 L 41.167 24.977 L 42.154 29.073 L 42.157 34.117 L 41.112 38.109 L 39.068 42.093 L 37.034 45.076 L 34.011 47.052 L 30.000 49.020 L 25.000 48.980 L 21.011 46.948 L 18.034 44.924 L 16.067 41.909 L 14.113 37.893 L 13.158 33.885 L 13.154 28.841 L 14.167 24.761 L 16.240 20.690 L 18.333 17.641 L 20.414 15.613 L 22.532 13.586 L 23.664 11.551 L 24.811 9.516 L 25.973 7.482 Z"); }
+      70% { d: path("M 25.850 6.563 L 27.850 6.547 L 29.027 8.494 L 30.189 10.440 L 30.336 12.395 L 31.404 13.365 L 33.529 15.304 L 35.628 17.243 L 37.701 19.182 L 39.783 22.100 L 40.833 25.025 L 41.846 28.929 L 41.843 33.885 L 40.888 37.893 L 38.932 41.909 L 36.966 44.924 L 33.989 46.948 L 30.000 48.980 L 25.000 49.020 L 20.989 47.052 L 17.966 45.076 L 15.932 42.093 L 13.887 38.109 L 12.842 34.117 L 12.846 29.161 L 13.833 25.241 L 15.760 21.314 L 17.667 18.365 L 19.586 16.393 L 21.468 14.422 L 22.336 12.459 L 23.189 10.496 L 24.027 8.534 Z"); }
+    }
+    @keyframes flame-1 {
+      0%, 100% { d: path("M 27 8 L 28 8 L 29 10 L 30 12 L 31 14 L 33 16 L 35 18 L 37 20 L 39 23 L 40 26 L 41 30 L 41 34 L 40 38 L 38 41 L 36 44 L 33 46 L 30 48 L 25 48 L 22 46 L 19 44 L 17 41 L 15 38 L 14 34 L 14 30 L 15 26 L 17 22 L 19 19 L 21 17 L 23 15 L 24 13 L 25 11 L 26 9 Z"); }
+      30% { d: path("M 27.973 7.498 L 28.973 7.506 L 29.811 9.556 L 30.664 11.607 L 31.532 13.658 L 33.414 15.717 L 35.333 17.777 L 37.268 19.836 L 39.197 22.918 L 40.158 25.991 L 41.159 30.087 L 41.157 34.109 L 40.112 38.101 L 38.079 41.085 L 36.045 44.068 L 33.023 46.044 L 30.000 48.020 L 25.000 47.980 L 22.023 45.956 L 19.045 43.932 L 17.079 40.917 L 15.113 37.901 L 14.158 33.893 L 14.159 29.871 L 15.159 25.791 L 17.217 21.720 L 19.299 18.670 L 21.372 16.643 L 23.471 14.616 L 24.596 12.581 L 25.736 10.546 L 26.891 8.511 Z"); }
+      70% { d: path("M 26.027 8.518 L 27.027 8.510 L 28.189 10.456 L 29.336 12.403 L 30.468 14.350 L 32.586 16.289 L 34.667 18.229 L 36.732 20.168 L 38.803 23.086 L 39.842 26.011 L 40.841 29.915 L 40.843 33.893 L 39.888 37.901 L 37.921 40.917 L 35.955 43.932 L 32.977 45.956 L 30.000 47.980 L 25.000 48.020 L 21.977 46.044 L 18.955 44.068 L 16.921 41.085 L 14.887 38.101 L 13.842 34.109 L 13.841 30.131 L 14.841 26.211 L 16.783 22.284 L 18.701 19.334 L 20.628 17.363 L 22.529 15.392 L 23.404 13.429 L 24.264 11.466 L 25.109 9.503 Z"); }
+    }
+    @keyframes flame-2 {
+      0%, 100% { d: path("M 27 11 L 28 11 L 29 13 L 30 15 L 32 17 L 34 19 L 36 22 L 38 25 L 39 29 L 39 34 L 38 38 L 36 41 L 34 43 L 31 45 L 29 46 L 26 46 L 24 45 L 21 43 L 19 41 L 17 38 L 16 34 L 16 29 L 17 25 L 19 22 L 21 19 L 23 17 L 24 15 L 25 13 Z"); }
+      30% { d: path("M 27.736 10.562 L 28.736 10.570 L 29.596 12.621 L 30.471 14.672 L 32.372 16.731 L 34.299 18.790 L 36.217 21.872 L 38.167 24.953 L 39.154 29.049 L 39.157 34.093 L 38.112 38.085 L 36.079 41.069 L 34.056 43.052 L 31.034 45.028 L 29.023 46.012 L 26.023 45.988 L 24.034 44.972 L 21.056 42.948 L 19.079 40.933 L 17.113 37.917 L 16.157 33.909 L 16.154 28.865 L 17.167 24.785 L 19.217 21.736 L 21.299 18.686 L 23.372 16.659 L 24.471 14.624 L 25.596 12.589 Z"); }
+      70% { d: path("M 26.264 11.450 L 27.264 11.442 L 28.404 13.389 L 29.529 15.336 L 31.628 17.275 L 33.701 19.214 L 35.783 22.132 L 37.833 25.049 L 38.846 28.953 L 38.843 33.909 L 37.888 37.917 L 35.921 40.933 L 33.944 42.948 L 30.966 44.972 L 28.977 45.988 L 25.977 46.012 L 23.966 45.028 L 20.944 43.052 L 18.921 41.069 L 16.887 38.085 L 15.842 34.093 L 15.846 29.137 L 16.833 25.217 L 18.783 22.268 L 20.701 19.318 L 22.628 17.347 L 23.529 15.384 L 24.404 13.421 Z"); }
+    }
+    @keyframes flame-3 {
+      0%, 100% { d: path("M 27 16 L 28 16 L 29 18 L 31 20 L 33 23 L 35 26 L 36 30 L 36 34 L 35 38 L 33 41 L 30 43 L 28 44 L 27 44 L 25 43 L 22 41 L 20 38 L 19 34 L 19 30 L 20 26 L 22 23 L 24 20 L 26 18 Z"); }
+      30% { d: path("M 27.414 15.669 L 28.414 15.677 L 29.333 17.729 L 31.268 19.788 L 33.197 22.870 L 35.158 25.951 L 36.159 30.047 L 36.157 34.069 L 35.112 38.061 L 33.079 41.045 L 30.056 43.020 L 28.045 44.004 L 27.045 43.996 L 25.056 42.980 L 22.079 40.957 L 20.113 37.941 L 19.157 33.933 L 19.159 29.911 L 20.159 25.831 L 22.197 22.782 L 24.268 19.732 L 26.333 17.705 Z"); }
+      70% { d: path("M 26.586 16.337 L 27.586 16.329 L 28.667 18.277 L 30.732 20.216 L 32.803 23.134 L 34.842 26.051 L 35.841 29.955 L 35.843 33.933 L 34.888 37.941 L 32.921 40.957 L 29.944 42.980 L 27.955 43.996 L 26.955 44.004 L 24.944 43.020 L 21.921 41.045 L 19.887 38.061 L 18.843 34.069 L 18.841 30.091 L 19.841 26.171 L 21.803 23.222 L 23.732 20.272 L 25.667 18.301 Z"); }
+    }
+    @keyframes flame-4 {
+      0%, 100% { d: path("M 27 22 L 28 22 L 30 25 L 32 28 L 33 32 L 33 35 L 32 38 L 30 40 L 28 41 L 27 41 L 25 40 L 23 38 L 22 35 L 22 32 L 23 28 L 25 25 Z"); }
+      30% { d: path("M 27.217 21.800 L 28.217 21.808 L 30.167 24.889 L 32.152 27.971 L 33.180 32.045 L 33.146 35.045 L 32.112 38.037 L 30.090 40.021 L 28.079 41.005 L 27.079 40.997 L 25.090 39.981 L 23.113 37.965 L 22.146 34.957 L 22.180 31.957 L 23.152 27.899 L 25.167 24.849 Z"); }
+      70% { d: path("M 26.783 22.204 L 27.783 22.196 L 29.833 25.113 L 31.848 28.031 L 32.820 31.957 L 32.854 34.957 L 31.887 37.965 L 29.910 39.981 L 27.921 40.997 L 26.921 41.005 L 24.910 40.021 L 22.887 38.037 L 21.854 35.045 L 21.820 32.045 L 22.848 28.103 L 24.833 25.153 Z"); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float, .body, .face, .halo, .eyes, .spark,
+      .flame-0, .flame-1, .flame-2, .flame-3, .flame-4 { animation: none; }
+    }
+  </style>
+  <defs>
+    <filter id="fire-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="0.6" flood-color="#1a0500" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <g class="float">
+  <g filter="url(#fire-shadow)">
+    <g class="halo">
+    <!-- 1. TYLNA CZĘŚĆ METALOWEJ AUREOLI (za czubkiem płomienia) -->
+    <path d="M 19 8 L 35 8 L 37 9 L 37 11 L 35 12 L 19 12 L 17 11 L 17 9 Z" fill="#1e242b" />
+    <path d="M 20 9 L 34 9 L 34 10 L 20 10 Z" fill="#64748b" />
+
+    </g>
+    <g class="body">
+    <!-- 2. GRUBY OBRYS CIAŁA (Outline - ciemnobordowy/czarny dla kontrastu na pulpicie) -->
+    <path class="flame-0" d="M 27 6 L 29 6 L 30 8 L 31 10 L 31 12 L 32 13 L 34 15 L 36 17 L 38 19 L 40 22 L 41 25 L 42 29 L 42 34 L 41 38 L 39 42 L 37 45 L 34 47 L 30 49 L 25 49 L 21 47 L 18 45 L 16 42 L 14 38 L 13 34 L 13 29 L 14 25 L 16 21 L 18 18 L 20 16 L 22 14 L 23 12 L 24 10 L 25 8 Z" fill="#240802" />
+
+    <!-- 3. WARSTWY OGNIA (Od ciemnego pomarańczu po gorące, białe jądro) -->
+    <!-- Zewnętrzna warstwa - Ciemny, głęboki pomarańcz / czerwień -->
+    <path class="flame-1" d="M 27 8 L 28 8 L 29 10 L 30 12 L 31 14 L 33 16 L 35 18 L 37 20 L 39 23 L 40 26 L 41 30 L 41 34 L 40 38 L 38 41 L 36 44 L 33 46 L 30 48 L 25 48 L 22 46 L 19 44 L 17 41 L 15 38 L 14 34 L 14 30 L 15 26 L 17 22 L 19 19 L 21 17 L 23 15 L 24 13 L 25 11 L 26 9 Z" fill="#c23608" />
+
+    <!-- Główny kolor - Soczysty pomarańcz -->
+    <path class="flame-2" d="M 27 11 L 28 11 L 29 13 L 30 15 L 32 17 L 34 19 L 36 22 L 38 25 L 39 29 L 39 34 L 38 38 L 36 41 L 34 43 L 31 45 L 29 46 L 26 46 L 24 45 L 21 43 L 19 41 L 17 38 L 16 34 L 16 29 L 17 25 L 19 22 L 21 19 L 23 17 L 24 15 L 25 13 Z" fill="#f9690e" />
+
+    <!-- Warstwa wewnętrzna - Złocisty żółty -->
+    <path class="flame-3" d="M 27 16 L 28 16 L 29 18 L 31 20 L 33 23 L 35 26 L 36 30 L 36 34 L 35 38 L 33 41 L 30 43 L 28 44 L 27 44 L 25 43 L 22 41 L 20 38 L 19 34 L 19 30 L 20 26 L 22 23 L 24 20 L 26 18 Z" fill="#ffb800" />
+
+    <!-- Gorący środek - Jasny kremowo-żółty -->
+    <path class="flame-4" d="M 27 22 L 28 22 L 30 25 L 32 28 L 33 32 L 33 35 L 32 38 L 30 40 L 28 41 L 27 41 L 25 40 L 23 38 L 22 35 L 22 32 L 23 28 L 25 25 Z" fill="#fff59d" />
+
+    </g>
+    <g class="halo">
+    <!-- 4. PRZEDNIA CZĘŚĆ METALOWEJ AUREOLI (nad czołem) -->
+    <path d="M 16 10 L 18 10 L 18 11 L 20 11 L 20 12 L 34 12 L 34 11 L 36 11 L 36 10 L 38 10 L 38 12 L 36 13 L 34 14 L 20 14 L 18 13 L 16 12 Z" fill="#1e242b" />
+    <!-- Metaliczny wypełniacz (stal) -->
+    <path d="M 18 11 L 20 11 L 20 12 L 34 12 L 34 11 L 36 11 L 36 12 L 34 13 L 20 13 L 18 12 Z" fill="#94a3b8" />
+    <!-- Stalowy połysk na aureoli -->
+    <path d="M 21 12 L 25 12 L 25 13 L 21 13 Z" fill="#f8fafc" />
+    <path d="M 30 12 L 32 12 L 32 13 L 30 13 Z" fill="#cbd5e1" />
+
+    </g>
+    <g class="face">
+    <g class="eyes">
+    <!-- 5. TWARZ (Spójna z poprzednimi poziomami) -->
+    <!-- Lewe oko -->
+    <rect x="22" y="29" width="2.5" height="3.5" rx="0.5" fill="#240802" />
+    <rect x="22" y="29" width="1" height="1.2" rx="0.2" fill="#ffffff" />
+    <!-- Prawe oko -->
+    <rect x="30" y="29" width="2.5" height="3.5" rx="0.5" fill="#240802" />
+    <rect x="30" y="29" width="1" height="1.2" rx="0.2" fill="#ffffff" />
+  </g>
+
+  </g>
+  </g>
+
+  <!-- 6. ISKIERKI UNOSZĄCE SIĘ WOKÓŁ -->
+  <g fill="#ffcf40">
+    <rect class="spark spark-0" x="11" y="21" width="1.5" height="1.5" />
+    <rect class="spark spark-1" x="43" y="18" width="1.5" height="1.5" />
+    <rect class="spark spark-2" x="44" y="29" width="1" height="1" fill="#ff7043" />
+    <rect class="spark spark-3" x="12" y="35" width="1" height="1" fill="#ff7043" />
+    <rect class="spark spark-4" x="33" y="5" width="1" height="1" fill="#fff59d" />
+  </g>
+  </g>
+</svg>
